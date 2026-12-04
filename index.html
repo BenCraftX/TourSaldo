@@ -88,9 +88,8 @@ img{max-width:100%;border-radius:10px;margin-top:10px}
 var SUPABASE_URL = "https://mdidobianjwdjkcjvuha.supabase.co";
 var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_W17Lu9IoZzPwfNcW6wJiyw__NOqxRUW";
 var supabaseClient = null;
-var KEY="abruf-v1",S={entries:[],stm:{}};
-try{var raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw);}catch(e){}
-function save(){S.rev=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){alert("Speichern im Browser nicht möglich (Speicher voll?).");}push();if($("statsPanel")&&$("statsPanel").style.display!=="none")renderStats();}
+var KEY="abruf-v1-guest",S={entries:[],stm:{}};
+function save(){S.rev=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){console.warn("Lokaler Cache konnte nicht gespeichert werden.");}push();if($("statsPanel")&&$("statsPanel").style.display!=="none")renderStats();}
 var $=function(i){return document.getElementById(i)};var EX={t:'',c:''};var CV=null;
 function downloadFile(filename,data,mime){var blob=data instanceof Blob?data:new Blob([data],{type:mime||"application/octet-stream"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1500)}
 
@@ -182,11 +181,9 @@ function setAuthUI(user){
 }
 function cloudPayload(){var c={entries:S.entries,rev:S.rev||Date.now(),stm:{}};for(var m in S.stm){var o=Object.assign({},S.stm[m]);delete o.img;c.stm[m]=o}return c}
 function mergeCloudData(remote){
- if(!remote||typeof remote!=="object")return;
- var localEntries=Array.isArray(S.entries)?S.entries:[],remoteEntries=Array.isArray(remote.entries)?remote.entries:[],byId={},merged=[];
- localEntries.concat(remoteEntries).forEach(function(e){if(!e||e.id===undefined)return;var k=String(e.id);if(!byId[k]){byId[k]=e;merged.push(e)}else{byId[k]=Object.assign({},byId[k],e);var ix=merged.findIndex(function(x){return String(x.id)===k});if(ix>=0)merged[ix]=byId[k]}});
- var stm=Object.assign({},S.stm||{});Object.keys(remote.stm||{}).forEach(function(m){stm[m]=Object.assign({},stm[m]||{},remote.stm[m]||{})});
- S.entries=merged;S.stm=stm;S.rev=Math.max(Number(S.rev)||0,Number(remote.rev)||0,Date.now());
+ // Cloud-Daten dieses Benutzers ersetzen den Arbeitsspeicher vollständig.
+ // Niemals lokale Daten eines anderen Kontos hineinmischen.
+ S={entries:Array.isArray(remote&&remote.entries)?remote.entries:[],stm:remote&&remote.stm&&typeof remote.stm==="object"?remote.stm:{},rev:Number(remote&&remote.rev)||Date.now()};
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
 }
 async function loadCloud(){
@@ -194,9 +191,9 @@ async function loadCloud(){
  setSt("☁ Lade deine TourSaldo-Daten …");
  var result=await supabaseClient.from("toursaldo_data").select("data").eq("user_id",supabaseUser.id).maybeSingle();
  if(result.error)throw result.error;
- if(result.data&&result.data.data){mergeCloudData(result.data.data);render();setSt("☁ Mit Supabase verbunden – Daten geladen")}
- else if(S.entries.length||Object.keys(S.stm||{}).length){await pushNow();setSt("☁ Deine bisherigen Gerätedaten wurden in dein Konto übernommen")}
- else setSt("☁ Konto verbunden – noch keine Tourdaten gespeichert");
+ if(result.data&&result.data.data){mergeCloudData(result.data.data);}
+ else {S={entries:[],stm:{},rev:Date.now()};}
+ render();setSt("☁ Mit Supabase verbunden – persönliche Daten geladen");
 }
 async function pushNow(){
  if(!supabaseClient||!supabaseUser)return;
@@ -206,9 +203,13 @@ async function pushNow(){
 }
 function push(){if(!supabaseClient||!supabaseUser)return;clearTimeout(pt);pt=setTimeout(function(){pushNow().then(function(){setSt("☁ In der Cloud gesichert")}).catch(function(e){console.error(e);setSt("Cloud-Sicherung fehlgeschlagen – lokale Sicherung bleibt erhalten")})},800)}
 async function handleAuth(user){
- supabaseUser=user||null;cloudReady=false;setAuthUI(supabaseUser);
+ supabaseUser=user||null;cloudReady=false;clearTimeout(pt);
+ // Isoliere den Speicher strikt nach Benutzer-ID. Keine alten gemeinsamen Browserdaten laden.
+ S={entries:[],stm:{},rev:Date.now()};
+ KEY=supabaseUser?"abruf-v1-user-"+supabaseUser.id:"abruf-v1-guest";
+ setAuthUI(supabaseUser);render();
  if(supabaseUser){try{await loadCloud();cloudReady=true}catch(e){console.error(e);setSt("Supabase-Fehler: "+(e.message||"Daten konnten nicht geladen werden"))}}
- else setSt("Nicht angemeldet – Daten werden auf diesem Gerät gespeichert.");
+ else setSt("Nicht angemeldet – bitte anmelden, um persönliche Tourdaten zu sehen.");
 }
 async function initSupabase(){
  var configured=SUPABASE_URL.indexOf("HIER_")!==0&&SUPABASE_PUBLISHABLE_KEY.indexOf("HIER_")!==0;
