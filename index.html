@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Abruf-Tracker</title>
+<title>TourSaldo</title>
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mu:#6b6a64;--ac:#1f6f5c;--ac2:#fff;--bd:#e2e0d8;--ok:#1f7a3d;--bad:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#212120;--tx:#f0efe9;--mu:#a2a199;--ac:#4cc0a3;--ac2:#0d1f1a;--bd:#33332f;--ok:#6fd08c;--bad:#ff8a80;color-scheme:dark}}
@@ -30,14 +30,24 @@ img{max-width:100%;border-radius:10px;margin-top:10px}
 </head>
 <body>
 <main>
-<div class="topbar"><h1>Abruf-Tracker</h1><button id="statsToggle" class="stats-btn" type="button">Statistik</button></div>
+<div class="topbar"><h1>TourSaldo</h1><button id="statsToggle" class="stats-btn" type="button">Statistik</button></div>
 <div class="card stats-panel" id="statsPanel" style="display:none">
  <div class="stats-head"><div><h2>Jahresstatistik</h2><small id="statsYearLabel">2026</small></div><select id="statsYear" aria-label="Jahr"></select></div>
  <div class="stats-grid" id="statsGrid"></div>
  <div class="stats-subtitle">Monatsübersicht</div>
  <div id="monthStats"></div>
 </div>
-<div id="cl" style="font-size:12px;color:var(--mu);margin:-6px 0 10px"></div>
+<div class="card" id="authCard">
+ <h2>TourSaldo-Konto</h2>
+ <div id="authSignedOut">
+  <div class="g"><div><label for="authEmail">E-Mail</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@beispiel.de"></div><div><label for="authPassword">Passwort</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Mindestens 6 Zeichen"></div></div>
+  <div class="g"><button id="authLogin" type="button">Anmelden</button><button id="authSignup" type="button">Konto erstellen</button></div>
+  <small class="hint">Mit einem Konto werden deine Touren online gespeichert und sind nach der Anmeldung auch auf anderen Geräten verfügbar.</small>
+ </div>
+ <div id="authSignedIn" style="display:none"><div class="row"><span id="authUserLabel"></span><button class="s" id="authLogout" type="button">Abmelden</button></div></div>
+ <div id="authMessage" class="hint" role="status" aria-live="polite"></div>
+</div>
+<div id="cl" style="font-size:12px;color:var(--mu);margin:-6px 0 10px">Noch nicht angemeldet – Daten werden auf diesem Gerät gespeichert.</div>
 <div class="card"><label>Monat</label><input type="month" id="mon"></div>
 
 <div class="card">
@@ -72,7 +82,12 @@ img{max-width:100%;border-radius:10px;margin-top:10px}
 </div>
 <div class="card"><h2>Sicherung auf dem Handy</h2><div class="g"><button id="bkb">Sicherung speichern</button><button id="bkr">Sicherung einlesen</button></div><input type="file" id="bkf" accept=".json,application/json,text/plain" style="display:none"><div id="bkw" style="display:none;margin-bottom:10px"><label>Falls der Download nicht klappt: Text kopieren und selbst speichern (z. B. in einer Notiz). Zum Einlesen hier einfügen.</label><textarea id="bkt" rows="5" style="width:100%;box-sizing:border-box;font:12px ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)"></textarea><button id="bkx" style="margin-top:8px">Text einlesen</button></div><div class="empty" id="bks">Speichert alle Einträge als Datei. Mit „Einlesen“ holst du sie später zurück.</div></div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+// Supabase-Projektdaten hier eintragen. Nur Project URL und Publishable Key verwenden.
+var SUPABASE_URL = "https://mdidobianjwdjkcjvuha.supabase.co";
+var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_W17Lu9IoZzPwfNcW6wJiyw__NOqxRUW";
+var supabaseClient = null;
 var KEY="abruf-v1",S={entries:[],stm:{}};
 try{var raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw);}catch(e){}
 function save(){S.rev=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){alert("Speichern im Browser nicht möglich (Speicher voll?).");}push();if($("statsPanel")&&$("statsPanel").style.display!=="none")renderStats();}
@@ -156,12 +171,71 @@ $('bkb').onclick=function(){var t=bkData(),fn='abruf-sicherung-'+today+'.json';t
 $('bkr').onclick=function(){$('bkf').click()};
 $('bkf').onchange=function(ev){var fl=ev.target.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){bkMerge(rd.result)};rd.readAsText(fl);ev.target.value=''};
 $('bkx').onclick=function(){bkMerge($('bkt').value)};
-var DB=null,UID=null,pt=null;
+var supabaseUser=null,cloudReady=false,pt=null;
 function setSt(t){var c=document.getElementById("cl");if(c)c.textContent=t}
-function push(){if(!DB)return;clearTimeout(pt);pt=setTimeout(function(){
- var c={entries:S.entries,rev:S.rev,stm:{}};
- for(var m in S.stm){var o=Object.assign({},S.stm[m]);delete o.img;c.stm[m]=o}
- DB.doc("data/users/"+UID+"/abruf").set({json:JSON.stringify(c)}).then(function(){setSt("☁ In der Cloud gesichert")},function(){setSt("Cloud-Sicherung fehlgeschlagen")})},800)}
+function authMsg(t){var c=$("authMessage");if(c)c.textContent=t}
+function setAuthUI(user){
+ var signedIn=!!user;
+ $("authSignedOut").style.display=signedIn?"none":"block";
+ $("authSignedIn").style.display=signedIn?"block":"none";
+ $("authUserLabel").textContent=signedIn?(user.email||"Angemeldet"):"";
+}
+function cloudPayload(){var c={entries:S.entries,rev:S.rev||Date.now(),stm:{}};for(var m in S.stm){var o=Object.assign({},S.stm[m]);delete o.img;c.stm[m]=o}return c}
+function mergeCloudData(remote){
+ if(!remote||typeof remote!=="object")return;
+ var localEntries=Array.isArray(S.entries)?S.entries:[],remoteEntries=Array.isArray(remote.entries)?remote.entries:[],byId={},merged=[];
+ localEntries.concat(remoteEntries).forEach(function(e){if(!e||e.id===undefined)return;var k=String(e.id);if(!byId[k]){byId[k]=e;merged.push(e)}else{byId[k]=Object.assign({},byId[k],e);var ix=merged.findIndex(function(x){return String(x.id)===k});if(ix>=0)merged[ix]=byId[k]}});
+ var stm=Object.assign({},S.stm||{});Object.keys(remote.stm||{}).forEach(function(m){stm[m]=Object.assign({},stm[m]||{},remote.stm[m]||{})});
+ S.entries=merged;S.stm=stm;S.rev=Math.max(Number(S.rev)||0,Number(remote.rev)||0,Date.now());
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
+async function loadCloud(){
+ if(!supabaseClient||!supabaseUser)return;
+ setSt("☁ Lade deine TourSaldo-Daten …");
+ var result=await supabaseClient.from("toursaldo_data").select("data").eq("user_id",supabaseUser.id).maybeSingle();
+ if(result.error)throw result.error;
+ if(result.data&&result.data.data){mergeCloudData(result.data.data);render();setSt("☁ Mit Supabase verbunden – Daten geladen")}
+ else if(S.entries.length||Object.keys(S.stm||{}).length){await pushNow();setSt("☁ Deine bisherigen Gerätedaten wurden in dein Konto übernommen")}
+ else setSt("☁ Konto verbunden – noch keine Tourdaten gespeichert");
+}
+async function pushNow(){
+ if(!supabaseClient||!supabaseUser)return;
+ var payload=cloudPayload();
+ var result=await supabaseClient.from("toursaldo_data").upsert({user_id:supabaseUser.id,data:payload,updated_at:new Date().toISOString()},{onConflict:"user_id"});
+ if(result.error)throw result.error;
+}
+function push(){if(!supabaseClient||!supabaseUser)return;clearTimeout(pt);pt=setTimeout(function(){pushNow().then(function(){setSt("☁ In der Cloud gesichert")}).catch(function(e){console.error(e);setSt("Cloud-Sicherung fehlgeschlagen – lokale Sicherung bleibt erhalten")})},800)}
+async function handleAuth(user){
+ supabaseUser=user||null;cloudReady=false;setAuthUI(supabaseUser);
+ if(supabaseUser){try{await loadCloud();cloudReady=true}catch(e){console.error(e);setSt("Supabase-Fehler: "+(e.message||"Daten konnten nicht geladen werden"))}}
+ else setSt("Nicht angemeldet – Daten werden auf diesem Gerät gespeichert.");
+}
+async function initSupabase(){
+ var configured=SUPABASE_URL.indexOf("HIER_")!==0&&SUPABASE_PUBLISHABLE_KEY.indexOf("HIER_")!==0;
+ if(!configured){setSt("Supabase noch nicht eingerichtet – bitte Projekt-URL und Publishable Key in der Datei eintragen.");return}
+ if(!window.supabase||!window.supabase.createClient){setSt("Supabase-Bibliothek konnte nicht geladen werden. Internetverbindung prüfen.");return}
+ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ var auth=await supabaseClient.auth.getSession();
+ await handleAuth(auth.data&&auth.data.session?auth.data.session.user:null);
+ supabaseClient.auth.onAuthStateChange(function(_event,session){setTimeout(function(){handleAuth(session?session.user:null)},0)});
+}
+$("authLogin").onclick=async function(){
+ var email=$("authEmail").value.trim(),password=$("authPassword").value;
+ if(!email||!password){authMsg("Bitte E-Mail und Passwort eingeben.");return}
+ if(!supabaseClient){authMsg("Supabase ist noch nicht eingerichtet.");return}
+ var r=await supabaseClient.auth.signInWithPassword({email:email,password:password});
+ authMsg(r.error?r.error.message:"Anmeldung erfolgreich.");if(!r.error)await handleAuth(r.data.user);
+};
+$("authSignup").onclick=async function(){
+ var email=$("authEmail").value.trim(),password=$("authPassword").value;
+ if(!email||!password){authMsg("Bitte E-Mail und Passwort eingeben.");return}
+ if(password.length<6){authMsg("Das Passwort muss mindestens 6 Zeichen haben.");return}
+ if(!supabaseClient){authMsg("Supabase ist noch nicht eingerichtet.");return}
+ var r=await supabaseClient.auth.signUp({email:email,password:password});
+ authMsg(r.error?r.error.message:(r.data.session?"Konto erstellt und angemeldet.":"Konto erstellt. Bitte bestätige deine E-Mail über den zugesandten Link."));
+ if(!r.error&&r.data.user)await handleAuth(r.data.user);
+};
+$("authLogout").onclick=async function(){if(!supabaseClient)return;var r=await supabaseClient.auth.signOut();if(r.error)authMsg(r.error.message);else{authMsg("Du bist abgemeldet.");await handleAuth(null)}};
 var $=function(i){return document.getElementById(i)};
 var now=new Date(),pad=function(n){return String(n).padStart(2,"0")};
 var today=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
@@ -258,22 +332,7 @@ $("list").addEventListener("click",function(ev){
 ["ah","akb","ak","rh","rk","ab"].forEach(function(i){$(i).oninput=compare});
 
 render();
-(async function(){try{
- var u=await claude.use("user"),d=await claude.use("db");
- if(!u||!d){setSt("Nur auf diesem Gerät gespeichert");return}
- var id=await u.id();if(!id){setSt("Nur auf diesem Gerät gespeichert");return}
- DB=d;UID=id;
- var snap=await d.doc("data/users/"+id+"/abruf").get();
- if(snap.exists){var r=JSON.parse(snap.data().json);
-  if((r.rev||0)>(S.rev||0)&&((r.entries||[]).length||!S.entries.length)){var imgs={},m;for(m in S.stm)if(S.stm[m].img)imgs[m]=S.stm[m].img;
-   S.entries=r.entries||[];S.stm=r.stm||{};S.rev=r.rev;
-   for(m in imgs){S.stm[m]=S.stm[m]||{};S.stm[m].img=imgs[m]}
-   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-   render();setSt("☁ Aus der Cloud geladen")}
-  else{push()}
- }else if(S.entries.length||Object.keys(S.stm).length){push()}
- else setSt("☁ Cloud verbunden");
-}catch(e){setSt("Nur auf diesem Gerät gespeichert")}})();
+initSupabase().catch(function(e){console.error(e);setSt("Supabase konnte nicht gestartet werden: "+(e.message||"Unbekannter Fehler"))});
 </script>
 </body>
 </html>
