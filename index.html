@@ -49,6 +49,8 @@ body{background:linear-gradient(145deg,#f8fbff 0%,#edf6ff 58%,#e7f4fb 100%);}
 @media(max-width:520px){.login-view{justify-content:flex-start;padding-top:50px}.login-brand{margin-bottom:10px}.login-chart{height:100px}.login-card{padding:25px 20px;border-radius:21px}.login-card h2{font-size:24px}}
 
 /* Schritt-für-Schritt-Hilfe zur Abrechnung */
+.backup-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.backup-title h2{margin:0}
+.backup-info-backdrop{position:fixed;inset:0;z-index:1100;background:rgba(9,24,42,.62);display:none;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}.backup-info-backdrop.open{display:flex}.backup-info-dialog{width:min(100%,420px);background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.28)}.backup-info-dialog h3{margin:0 0 10px;font-size:18px}.backup-info-dialog p{font-size:14px;line-height:1.5;color:var(--mu);margin:0 0 12px}.backup-info-dialog button{margin-top:4px}
 .ab-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .ab-title-row h2{margin:0}
 .ab-help-button{width:30px;height:30px;min-width:30px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#087f86;color:#fff;font-family:Georgia,serif;font-size:19px;font-weight:700;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.14)}
@@ -120,13 +122,13 @@ body{background:linear-gradient(145deg,#f8fbff 0%,#edf6ff 58%,#e7f4fb 100%);}
 </div>
 
 <div class="card">
-<h2>Einsätze</h2>
+<h2 id="listTitle">Einsätze</h2>
 <div id="list"></div>
 <div class="tot" id="tot" style="margin-top:12px"></div>
 </div>
 
 <div class="card">
-<div class="ab-title-row"><h2>Abrechnung prüfen</h2><button id="abHelpOpen" class="ab-help-button" type="button" aria-label="Erklärung zur Abrechnung öffnen" title="So findest du die Werte">i</button></div>
+<div class="ab-title-row"><h2 id="abTitle">Abrechnung prüfen</h2><button id="abHelpOpen" class="ab-help-button" type="button" aria-label="Erklärung zur Abrechnung öffnen" title="So findest du die Werte">i</button></div>
 <div class="g ab-fields" style="margin-top:12px">
 <div class="ab-field"><label class="ab-label">Stunden laut Abrechnung</label><input type="number" id="ah" inputmode="decimal" step="0.01" placeholder="z. B. 42,5"><small class="ab-hint">&nbsp;</small></div>
 <div class="ab-field"><label class="ab-label">Kilometergeld laut Abrechnung (€)</label><input type="number" id="akb" inputmode="decimal" step="0.01" placeholder="z. B. 365,00"><small class="ab-hint" id="kmcalc">(bei 0,30 €/km)</small></div>
@@ -139,12 +141,13 @@ body{background:linear-gradient(145deg,#f8fbff 0%,#edf6ff 58%,#e7f4fb 100%);}
 <div id="cmp"></div>
 <div id="yearBalance" class="year-balance"></div>
 <button id="ex" style="margin-top:14px">Monat exportieren</button>
-<div id="exw" style="display:none;margin-top:12px"><img id="exi" alt="Export" style="width:100%;border-radius:10px;border:1px solid var(--bd);margin-bottom:10px"><button id="expng" style="margin-bottom:10px">Als Bild speichern (PNG)</button><details style="margin-bottom:10px"><summary>Als Text</summary><pre id="exo" style="white-space:pre-wrap;font:13px/1.45 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;margin:0 0 10px;overflow-x:auto"></pre></details><div class="g"><button id="excp">Kopieren</button><button id="excsv">Als Datei (CSV)</button></div></div>
+<div id="exw" style="display:none;margin-top:12px"><img id="exi" alt="Exportvorschau" style="width:100%;border-radius:10px;border:1px solid var(--bd);margin-bottom:10px"><button id="expng">Als PNG speichern</button></div>
 </div>
-<div class="card"><h2>Sicherung auf dem Handy</h2><div class="g"><button id="bkb">Sicherung speichern</button><button id="bkr">Sicherung einlesen</button></div><input type="file" id="bkf" accept=".json,application/json,text/plain" style="display:none"><div id="bkw" style="display:none;margin-bottom:10px"><label>Falls der Download nicht klappt: Text kopieren und selbst speichern (z. B. in einer Notiz). Zum Einlesen hier einfügen.</label><textarea id="bkt" rows="5" style="width:100%;box-sizing:border-box;font:12px ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)"></textarea><button id="bkx" style="margin-top:8px">Text einlesen</button></div><div class="empty" id="bks">Speichert alle Einträge als Datei. Mit „Einlesen“ holst du sie später zurück.</div></div>
+<div class="card"><div class="backup-title"><h2>Sicherung auf dem Handy</h2><button id="backupInfo" class="ab-help-button" type="button" aria-label="Information zur Handy-Sicherung">i</button></div><div class="g"><button id="bkb">Sicherung speichern</button><button id="bkr">Sicherung einlesen</button></div><input type="file" id="bkf" accept=".json,application/json,text/plain" style="display:none"><div id="bkw" style="display:none;margin-bottom:10px"><label>Falls der Download nicht klappt: Text kopieren und selbst speichern (z. B. in einer Notiz). Zum Einlesen hier einfügen.</label><textarea id="bkt" rows="5" style="width:100%;box-sizing:border-box;font:12px ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)"></textarea><button id="bkx" style="margin-top:8px">Text einlesen</button></div><div class="empty" id="bks">Optional kannst du zusätzlich eine JSON-Sicherung auf deinem Handy speichern.</div></div>
 </main>
 </div>
 
+<div class="backup-info-backdrop" id="backupInfoModal" role="dialog" aria-modal="true" aria-labelledby="backupInfoTitle"><div class="backup-info-dialog"><h3 id="backupInfoTitle">Wie werden meine Daten gespeichert?</h3><p>Wenn du angemeldet bist, speichert TourSaldo deine Tourdaten automatisch online in deiner persönlichen Datenbank (Cloud). So kannst du sie auch auf anderen Geräten nutzen.</p><p>Zusätzlich kannst du mit „Sicherung speichern“ freiwillig eine Kopie deiner Daten als JSON-Datei direkt auf deinem Handy ablegen. Das ist eine zusätzliche persönliche Sicherung.</p><p>Mit „Sicherung einlesen“ kannst du eine zuvor gespeicherte JSON-Datei wieder in TourSaldo übernehmen.</p><button id="backupInfoClose" type="button">Alles klar</button></div></div>
 <div class="tutorial-backdrop" id="abTutorial" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" aria-hidden="true">
  <div class="tutorial-dialog">
   <div class="tutorial-top"><div class="tutorial-brand">Tour<span>Saldo</span> · Kurzanleitung</div><button class="tutorial-close" id="tutorialClose" type="button" aria-label="Schließen">×</button></div>
@@ -166,10 +169,11 @@ var supabaseClient = null;
 var KEY="abruf-v1-guest",S={entries:[],stm:{}};
 function save(){S.rev=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){console.warn("Lokaler Cache konnte nicht gespeichert werden.");}push();if($("statsPanel")&&$("statsPanel").style.display!=="none")renderStats();}
 var $=function(i){return document.getElementById(i)};var EX={t:'',c:''};var CV=null;
+var MONTH_NAMES=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
 function downloadFile(filename,data,mime){var blob=data instanceof Blob?data:new Blob([data],{type:mime||"application/octet-stream"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1500)}
 
 function drawImg(){
- var L=cur(),m=$('mon').value,MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],tm=0,tk=0;
+ var L=cur(),m=$('mon').value,tm=0,tk=0;
  L.forEach(function(e){tm+=mins(e);tk+=e.k});var th=tm/60,C=[];
  var ah=$('ah').value,ak=$('ak').value,rh=parseFloat($('rh').value),rk=parseFloat($('rk').value),ab=$('ab').value;
  function add(n,mine,t,d,u){var v=parseFloat(t),df=v-mine,ok=Math.abs(df)<(d===2?0.01:0.05),suffix=df>0?' (Plus)':df<0?' (Minus)':'';C.push([n,f(mine,d)+u,f(v,d)+u,ok?'stimmt ✓':sg(df,d)+u+suffix,ok,df])}
@@ -181,8 +185,8 @@ function drawImg(){
  var cv=document.createElement('canvas');cv.width=W*SC;cv.height=H*SC;var x=cv.getContext('2d');x.scale(SC,SC);
  var FF='system-ui,-apple-system,Segoe UI,Arial,sans-serif';
  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#1f6f5c';x.fillRect(0,0,W,12);
- x.textBaseline='middle';x.textAlign='left';x.fillStyle='#1d1d1b';x.font='700 38px '+FF;x.fillText('Abruf-Arbeit',40,62);
- x.fillStyle='#6b6a64';x.font='400 24px '+FF;x.fillText(MN[+m.slice(5)-1]+' '+m.slice(0,4),40,102);
+ x.textBaseline='middle';x.textAlign='left';x.fillStyle='#1d1d1b';x.font='700 38px '+FF;x.fillText('TourSaldo',40,62);
+ x.fillStyle='#6b6a64';x.font='400 24px '+FF;x.fillText(MONTH_NAMES[+m.slice(5)-1]+' '+m.slice(0,4),40,102);
  var y=140,c=y+RH/2;
  x.fillStyle='#1f6f5c';x.fillRect(30,y,W-60,RH);x.fillStyle='#fff';x.font='600 20px '+FF;
  x.textAlign='left';x.fillText('Datum',46,c);x.fillText('Von – Bis',190,c);x.fillText('Route',670,c);
@@ -207,10 +211,10 @@ function drawImg(){
    if(r[0].indexOf('Jahresbilanz')===0){x.font='700 20px '+FF;x.fillStyle=r[5]>=0?'#1f7a3d':'#b3261e';var hs='Std.: '+(r[5]>0?'+':r[5]<0?'−':'')+f(Math.abs(r[5]),2);x.fillText(hs,570,cy);var kmValue=Number(r[6]);x.fillStyle=kmValue<0?'#b3261e':kmValue>0?'#1f7a3d':'#555555';var ks='km: '+(kmValue>0?'+':kmValue<0?'−':'')+f(Math.abs(kmValue),1);x.fillText(ks,860,cy)}else{x.fillStyle=r[4]?'#1f7a3d':(r[5]>0?'#1f7a3d':'#b3261e');x.font='700 20px '+FF;x.fillText(r[3],860,cy)}y+=RH})}
  CV=cv;$('exi').src=cv.toDataURL('image/png');
 }
-$('expng').onclick=function(){if(!CV)return;CV.toBlob(function(b){if(!b){alert("PNG konnte nicht erstellt werden.");return}downloadFile("abruf-"+$("mon").value+".png",b,"image/png")},'image/png')}
+$('expng').onclick=function(){if(!CV)return;CV.toBlob(function(b){if(!b){alert("PNG konnte nicht erstellt werden.");return}downloadFile("TourSaldo-"+$("mon").value+".png",b,"image/png")},'image/png')}
 function sg(d,n){return (d>0.0049?"+":"")+f(d,n)}
 function buildEx(){
- var L=cur(),m=$("mon").value,tm=0,tk=0,t="Abruf-Arbeit "+m.slice(5)+"/"+m.slice(0,4)+"\n\n",c="\ufeffDatum;Von;Bis;Stunden;km;Route\n";
+ var L=cur(),m=$("mon").value,tm=0,tk=0,t="TourSaldo – "+MONTH_NAMES[+m.slice(5)-1]+" "+m.slice(0,4)+"\n\n",c="\ufeffDatum;Von;Bis;Stunden;km;Route\n";
  L.forEach(function(e){var dt=e.d.split("-"),ds=dt[2]+"."+dt[1]+"."+dt[0];tm+=mins(e);tk+=e.k;
   t+=ds+"  "+e.v+"–"+e.b+"  "+f(mins(e)/60,2)+" Std.  "+f(e.k,1)+" km"+(e.r?"  "+e.r:"")+"\n";
   c+=ds+";"+e.v+";"+e.b+";"+f(mins(e)/60,2)+";"+f(e.k,1)+";"+(e.r||"").replace(/;/g,",")+"\n"});
@@ -227,11 +231,7 @@ function buildEx(){
   t+="Betrag: "+f(parseFloat(ab),2)+" € laut Abrechnung, berechnet "+f(calc,2)+" €, "+sg(da,2)+" €\n";c+="Betrag in EUR;;;"+f(parseFloat(ab),2)+";"+sg(da,2)+";berechnet "+f(calc,2)+"\n"}
  EX.t=t;EX.c=c;
 }
-$("ex").onclick=function(){compare();buildEx();drawImg();$("exo").textContent=EX.t;$("exw").style.display="block"};
-$("excp").onclick=function(){var ok=function(){$("excp").textContent="Kopiert ✓";setTimeout(function(){$("excp").textContent="Kopieren"},1800)};
- var fb=function(){var r=document.createRange();r.selectNodeContents($("exo"));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy")?ok():alert("Text ist markiert, bitte manuell kopieren.")}catch(e){alert("Text ist markiert, bitte manuell kopieren.")}};
- try{navigator.clipboard.writeText(EX.t).then(ok,fb)}catch(e){fb()}};
-$("excsv").onclick=function(){downloadFile("abruf-"+$("mon").value+".csv",EX.c,"text/csv;charset=utf-8")}
+$("ex").onclick=function(){compare();buildEx();drawImg();$("exw").style.display="block"};
 function bkData(){return JSON.stringify({app:'abruf',v:1,exported:new Date().toISOString(),entries:S.entries,stm:S.stm})}
 function bkMerge(txt){
  var r;try{r=JSON.parse(txt)}catch(e){alert('Das ist keine gültige Sicherung.');return}
@@ -241,10 +241,13 @@ function bkMerge(txt){
  for(m in (r.stm||{})){var o=S.stm[m]||{},i=r.stm[m]||{};for(k in i)if(!o[k])o[k]=i[k];S.stm[m]=o}
  save();render();$('bks').textContent='Sicherung eingelesen: '+n+' Einträge hinzugefügt.';
 }
-$('bkb').onclick=function(){var t=bkData(),fn='abruf-sicherung-'+today+'.json';try{downloadFile(fn,t,'application/json;charset=utf-8');$('bks').textContent='Sicherung wird heruntergeladen. Bitte im Download-Ordner prüfen.'}catch(e){$('bkt').value=t;$('bkw').style.display='block';$('bks').textContent='Download nicht möglich. Kopiere den Text und speichere ihn z. B. in einer Notiz.'}}
+$('bkb').onclick=function(){var t=bkData(),fn='TourSaldo-Sicherung-'+today+'.json';try{downloadFile(fn,t,'application/json;charset=utf-8');$('bks').textContent='Sicherung wird heruntergeladen. Bitte im Download-Ordner prüfen.'}catch(e){$('bkt').value=t;$('bkw').style.display='block';$('bks').textContent='Download nicht möglich. Kopiere den Text und speichere ihn z. B. in einer Notiz.'}}
 $('bkr').onclick=function(){$('bkf').click()};
 $('bkf').onchange=function(ev){var fl=ev.target.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){bkMerge(rd.result)};rd.readAsText(fl);ev.target.value=''};
 $('bkx').onclick=function(){bkMerge($('bkt').value)};
+$('backupInfo').onclick=function(){$('backupInfoModal').classList.add('open')};
+$('backupInfoClose').onclick=function(){$('backupInfoModal').classList.remove('open')};
+$('backupInfoModal').onclick=function(e){if(e.target===$('backupInfoModal'))$('backupInfoModal').classList.remove('open')};
 var supabaseUser=null,cloudReady=false,pt=null;
 function setSt(t){var c=document.getElementById("authMessage");if(c)c.textContent=t;}
 function authMsg(t){var c=$("authMessage");if(c)c.textContent=t}
@@ -364,7 +367,16 @@ function deltaLabel(v,d,u){var sign=v>0?"+":v<0?"−":"",suffix=v>0?" (Plus)":v<
 function renderYearBalance(){var m=$("mon").value;if(!m)return;var y=m.slice(0,4),n=Number(m.slice(5,7)),b=yearBalance(y,n),names=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];$("yearBalance").innerHTML='<h3>Jahresbilanz '+y+' bis '+names[n-1]+'</h3><div class="yb-row"><span>Stunden kumuliert</span>'+deltaLabel(b.hours,2," Std.")+'</div><div class="yb-row"><span>Kilometer kumuliert</span>'+deltaLabel(b.km,1," km")+'</div><div class="yb-note">Summe der monatlichen Abweichungen bis einschließlich des ausgewählten Monats.</div>'}
 
 function esc(s){return s.replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function updateMonthHeadings(){
+ var m=$("mon").value;
+ if(!m)return;
+ var names=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+ var label=names[Number(m.slice(5,7))-1]+" "+m.slice(0,4);
+ $("listTitle").textContent="Einsätze – "+label;
+ $("abTitle").textContent="Abrechnung prüfen – "+label;
+}
 function render(){
+ updateMonthHeadings();
  var L=cur(),h="",tm=0,tk=0;
  L.forEach(function(e){tm+=mins(e);tk+=e.k;var dt=e.d.split("-");
   h+='<div class="row"><div><b>'+dt[2]+"."+dt[1]+".</b> "+e.v+"–"+e.b+' <small>('+hm(mins(e))+' = '+f(mins(e)/60,2)+' Std.)</small><br><small>'+f(e.k,1)+" km"+(e.r?" · "+esc(e.r):"")+'</small></div><span style="white-space:nowrap"><button class="s" data-edit="'+e.id+'">Bearbeiten</button><button class="s" data-id="'+e.id+'">Löschen</button></span></div>'});
