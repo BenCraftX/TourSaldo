@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
- <link rel="icon" href="favicon.ico" type="image/x-icon"><
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TourSaldo</title>
@@ -233,7 +232,13 @@ $("authSignup").onclick=async function(){
  if(!email||!password){authMsg("Bitte E-Mail und Passwort eingeben.");return}
  if(password.length<6){authMsg("Das Passwort muss mindestens 6 Zeichen haben.");return}
  if(!supabaseClient){authMsg("Supabase ist noch nicht eingerichtet.");return}
- var r=await supabaseClient.auth.signUp({email:email,password:password});
+ var r=await supabaseClient.auth.signUp({
+   email: email,
+   password: password,
+   options: {
+    emailRedirectTo: "https://bencraftx.github.io/TourSaldo/"
+   }
+  });
  authMsg(r.error?r.error.message:(r.data.session?"Konto erstellt und angemeldet.":"Konto erstellt. Bitte bestätige deine E-Mail über den zugesandten Link."));
  if(!r.error&&r.data.user)await handleAuth(r.data.user);
 };
