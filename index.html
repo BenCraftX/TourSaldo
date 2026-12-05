@@ -26,28 +26,89 @@ button.s{background:transparent;color:var(--mu);width:auto;padding:4px 8px;font-
 .ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
 img{max-width:100%;border-radius:10px;margin-top:10px}
 .empty{color:var(--mu);font-size:14px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 12px}.topbar h1{margin:0}.stats-btn{width:auto;padding:9px 14px;border-radius:999px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.08)}.stats-panel{border-color:var(--bd);background:var(--card)}.stats-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.stats-head h2{margin:0;font-size:17px}.stats-head small{color:var(--mu)}.stats-head select{border:1px solid var(--bd);border-radius:9px;padding:7px 9px;background:var(--bg);color:var(--tx);font:inherit}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat-tile{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;min-width:0}.stat-tile .num{display:block;font-size:22px;font-weight:750;letter-spacing:-.4px;line-height:1.2;overflow-wrap:anywhere}.stat-tile .cap{display:block;color:var(--mu);font-size:12px;margin-top:5px}.stats-subtitle{font-weight:650;font-size:14px;margin:17px 0 8px}.month-line{display:grid;grid-template-columns:74px 1fr 80px;gap:8px;align-items:center;padding:6px 0;font-size:12px}.month-track{height:8px;background:var(--bd);border-radius:99px;overflow:hidden}.month-fill{height:100%;background:var(--ac);border-radius:99px}.month-val{text-align:right;font-variant-numeric:tabular-nums;color:var(--mu)}.year-balance{margin-top:12px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}.year-balance h3{font-size:14px;margin:0 0 8px}.year-balance .yb-row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:13px}.year-balance .yb-row strong{font-weight:800}.year-balance .yb-note{font-size:11px;color:var(--mu);margin-top:5px}</style>
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 12px}.topbar h1{margin:0}.topbar-actions{display:flex;align-items:center;gap:8px}.logout-btn{width:auto;padding:9px 13px;border-radius:999px;background:transparent;color:var(--mu);border:1px solid var(--bd);font-size:13px}.stats-btn{width:auto;padding:9px 14px;border-radius:999px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.08)}.stats-panel{border-color:var(--bd);background:var(--card)}.stats-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.stats-head h2{margin:0;font-size:17px}.stats-head small{color:var(--mu)}.stats-head select{border:1px solid var(--bd);border-radius:9px;padding:7px 9px;background:var(--bg);color:var(--tx);font:inherit}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat-tile{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;min-width:0}.stat-tile .num{display:block;font-size:22px;font-weight:750;letter-spacing:-.4px;line-height:1.2;overflow-wrap:anywhere}.stat-tile .cap{display:block;color:var(--mu);font-size:12px;margin-top:5px}.stats-subtitle{font-weight:650;font-size:14px;margin:17px 0 8px}.month-line{display:grid;grid-template-columns:74px 1fr 80px;gap:8px;align-items:center;padding:6px 0;font-size:12px}.month-track{height:8px;background:var(--bd);border-radius:99px;overflow:hidden}.month-fill{height:100%;background:var(--ac);border-radius:99px}.month-val{text-align:right;font-variant-numeric:tabular-nums;color:var(--mu)}.year-balance{margin-top:12px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}.year-balance h3{font-size:14px;margin:0 0 8px}.year-balance .yb-row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:13px}.year-balance .yb-row strong{font-weight:800}.year-balance .yb-note{font-size:11px;color:var(--mu);margin-top:5px}
+/* Neue Anmeldestartseite */
+body{background:linear-gradient(145deg,#f8fbff 0%,#edf6ff 58%,#e7f4fb 100%);}
+.login-view{min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 18px 26px;position:relative;overflow:hidden}
+.login-view:before,.login-view:after{content:"";position:absolute;border-radius:50%;background:rgba(70,174,220,.08);pointer-events:none}
+.login-view:before{width:520px;height:260px;left:-180px;bottom:-150px}.login-view:after{width:520px;height:260px;right:-190px;bottom:-170px}
+.login-brand{width:min(100%,560px);text-align:center;position:relative;z-index:1;margin-bottom:22px}
+.login-logo{display:flex;align-items:center;justify-content:center;gap:12px;color:#123b60;font-size:clamp(38px,8vw,62px);font-weight:800;letter-spacing:-2.5px;line-height:1.05}
+.login-logo span span{color:#079b98}
+.login-tagline{font-size:clamp(15px,3vw,21px);color:#4b5b70;margin-top:12px}
+.login-chart{width:min(100%,540px);height:132px;margin:10px auto 0;display:block;opacity:.92}
+.login-card{width:min(100%,480px);box-sizing:border-box;background:rgba(255,255,255,.92);border:1px solid rgba(193,211,228,.9);border-radius:26px;padding:30px 28px 28px;box-shadow:0 18px 55px rgba(27,75,115,.14);position:relative;z-index:2;backdrop-filter:blur(8px)}
+.login-card h2{font-size:28px;text-align:center;color:#142d49;margin:0 0 24px}
+.login-card .login-field{margin-bottom:14px}.login-card label{font-size:13px;color:#64748b;margin-bottom:5px}
+.login-card input{height:52px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px 15px;color:#142d49}
+.login-card button{height:50px;border-radius:12px;background:linear-gradient(90deg,#078d91,#079f9a);font-size:16px;margin-top:5px}
+.login-card .login-secondary{background:#fff;color:#123b60;border:1.5px solid #079b98;margin-top:12px}
+.login-card .login-message{min-height:18px;text-align:center;font-size:12px;color:#52647a;margin-top:12px}
+.login-foot{position:relative;z-index:1;color:#64748b;font-size:12px;margin-top:20px;text-align:center}
+#appView{background:var(--bg);min-height:100vh}
+@media(max-width:520px){.login-view{justify-content:flex-start;padding-top:50px}.login-brand{margin-bottom:10px}.login-chart{height:100px}.login-card{padding:25px 20px;border-radius:21px}.login-card h2{font-size:24px}}
+
+/* Schritt-für-Schritt-Hilfe zur Abrechnung */
+.ab-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ab-title-row h2{margin:0}
+.ab-help-button{width:30px;height:30px;min-width:30px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#087f86;color:#fff;font-family:Georgia,serif;font-size:19px;font-weight:700;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.14)}
+.tutorial-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(9,24,42,.66);display:none;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}
+.tutorial-backdrop.open{display:flex}
+.tutorial-dialog{width:min(100%,520px);max-height:min(90vh,760px);overflow:auto;background:#f7fbff;color:#142d49;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.32);padding:20px;box-sizing:border-box}
+.tutorial-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.tutorial-brand{font-weight:800;font-size:18px;color:#123b60}.tutorial-brand span{color:#079b98}
+.tutorial-close{width:36px;height:36px;padding:0;border-radius:50%;background:#e5edf5;color:#24415f;font-size:23px;line-height:1}
+.tutorial-progress{height:6px;border-radius:20px;background:#dce8f1;overflow:hidden;margin:10px 0 18px}.tutorial-progress-fill{height:100%;width:25%;background:#079b98;transition:width .2s ease}
+.tutorial-step-label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#07868a;margin-bottom:5px}
+.tutorial-dialog h3{font-size:22px;line-height:1.2;margin:0 0 12px;color:#123b60}
+.tutorial-copy{font-size:16px;line-height:1.5;color:#33465d;margin:0 0 14px}
+.tutorial-example{background:#fff;border:1px solid #cbd9e7;border-radius:14px;padding:14px;margin:12px 0 14px;box-shadow:0 4px 12px rgba(28,66,103,.07)}
+.tutorial-example-title{font-size:14px;font-weight:800;margin-bottom:8px;color:#243b55}
+.tutorial-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 9px;border-top:1px solid #e1e8ef;font-size:14px}
+.tutorial-row.highlight{background:#fff4b8;border:2px solid #e5a900;border-radius:9px;font-weight:800;color:#142d49;margin-top:4px}
+.tutorial-value{font-size:20px;font-weight:850;white-space:nowrap;color:#102f54}
+.tutorial-callout{background:#e5f6f3;border-left:4px solid #079b98;border-radius:10px;padding:11px 12px;font-size:14px;line-height:1.45;color:#174b4b}
+.tutorial-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.tutorial-field{background:#fff;border:2px solid #0b948c;border-radius:12px;padding:11px 9px;min-width:0}
+.tutorial-field small{display:block;color:#52647a;font-size:12px;line-height:1.35;min-height:34px}
+.tutorial-field strong{display:block;font-size:clamp(18px,5vw,25px);color:#102f54;margin-top:6px;overflow-wrap:anywhere}
+.tutorial-nav{display:flex;gap:10px;margin-top:18px}
+.tutorial-nav button{min-height:46px}
+.tutorial-nav .tutorial-prev{background:#e5edf5;color:#24415f}
+.tutorial-nav .tutorial-next{background:linear-gradient(90deg,#078d91,#079f9a)}
+.tutorial-step-dots{display:flex;justify-content:center;gap:7px;margin-top:13px}
+.tutorial-step-dots span{width:7px;height:7px;border-radius:50%;background:#c5d3df}.tutorial-step-dots span.active{background:#078f91;width:20px;border-radius:8px}
+@media(max-width:390px){.tutorial-dialog{padding:16px}.tutorial-dialog h3{font-size:20px}.tutorial-row{font-size:13px}.tutorial-field small{font-size:11px}}
+
+</style>
 </head>
 <body>
+<section class="login-view" id="loginView">
+ <div class="login-brand">
+  <div class="login-logo"><svg width="66" height="58" viewBox="0 0 66 58" fill="none" aria-hidden="true"><rect x="3" y="34" width="10" height="20" rx="2" fill="#153e63"/><rect x="22" y="24" width="10" height="30" rx="2" fill="#153e63"/><rect x="41" y="12" width="10" height="42" rx="2" fill="#153e63"/><path d="M5 26L25 16L37 20L59 3" stroke="#079b98" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="59" cy="3" r="3" fill="#079b98"/></svg><span>Tour<span>Saldo</span></span></div>
+  <div class="login-tagline">Touren erfassen · Abrechnung im Blick</div>
+  <svg class="login-chart" viewBox="0 0 540 132" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13b9c1" stop-opacity=".22"/><stop offset="1" stop-color="#13b9c1" stop-opacity="0"/></linearGradient></defs><path d="M0 112 L55 84 L105 94 L160 62 L213 78 L264 53 L315 66 L372 34 L425 46 L480 15 L540 4 L540 132 L0 132Z" fill="url(#chartFill)"/><path d="M0 112 L55 84 L105 94 L160 62 L213 78 L264 53 L315 66 L372 34 L425 46 L480 15 L540 4" fill="none" stroke="#12b8bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#12b8bd"><circle cx="55" cy="84" r="4"/><circle cx="105" cy="94" r="4"/><circle cx="160" cy="62" r="4"/><circle cx="213" cy="78" r="4"/><circle cx="264" cy="53" r="4"/><circle cx="315" cy="66" r="4"/><circle cx="372" cy="34" r="4"/><circle cx="425" cy="46" r="4"/><circle cx="480" cy="15" r="4"/><circle cx="540" cy="4" r="4"/></g></svg>
+ </div>
+ <div class="login-card">
+  <h2>Anmelden</h2>
+  <div class="login-field"><label for="authEmail">E-Mail-Adresse</label><input id="authEmail" type="email" autocomplete="username" placeholder="name@beispiel.de"></div>
+  <div class="login-field"><label for="authPassword">Passwort</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Dein Passwort"></div>
+  <button id="authLogin" type="button">Anmelden</button>
+  <div style="text-align:center;color:#64748b;font-size:13px;margin:18px 0 4px">Neu bei TourSaldo?</div>
+  <button class="login-secondary" id="authSignup" type="button">Konto erstellen</button>
+  <div id="authMessage" class="login-message" role="status" aria-live="polite"></div>
+ </div>
+ <div class="login-foot">Deine Tourdaten sicher und persönlich gespeichert.<br><span style="display:inline-block;margin-top:12px;font-size:11px;opacity:.75">© 2026 Ben Sichert</span></div>
+</section>
+<div id="appView" style="display:none">
 <main>
-<div class="topbar"><h1>TourSaldo</h1><button id="statsToggle" class="stats-btn" type="button">Statistik</button></div>
+<div class="topbar"><h1>TourSaldo</h1><div class="topbar-actions"><button id="statsToggle" class="stats-btn" type="button">Statistik</button><button id="authLogout" class="logout-btn" type="button">Abmelden</button></div></div>
 <div class="card stats-panel" id="statsPanel" style="display:none">
  <div class="stats-head"><div><h2>Jahresstatistik</h2><small id="statsYearLabel">2026</small></div><select id="statsYear" aria-label="Jahr"></select></div>
  <div class="stats-grid" id="statsGrid"></div>
  <div class="stats-subtitle">Monatsübersicht</div>
  <div id="monthStats"></div>
 </div>
-<div class="card" id="authCard">
- <h2>TourSaldo-Konto</h2>
- <div id="authSignedOut">
-  <div class="g"><div><label for="authEmail">E-Mail</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@beispiel.de"></div><div><label for="authPassword">Passwort</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Mindestens 6 Zeichen"></div></div>
-  <div class="g"><button id="authLogin" type="button">Anmelden</button><button id="authSignup" type="button">Konto erstellen</button></div>
-  <small class="hint">Mit einem Konto werden deine Touren online gespeichert und sind nach der Anmeldung auch auf anderen Geräten verfügbar.</small>
- </div>
- <div id="authSignedIn" style="display:none"><div class="row"><span id="authUserLabel"></span><button class="s" id="authLogout" type="button">Abmelden</button></div></div>
- <div id="authMessage" class="hint" role="status" aria-live="polite"></div>
-</div>
-<div id="cl" style="font-size:12px;color:var(--mu);margin:-6px 0 10px">Noch nicht angemeldet – Daten werden auf diesem Gerät gespeichert.</div>
 <div class="card"><label>Monat</label><input type="month" id="mon"></div>
 
 <div class="card">
@@ -65,7 +126,7 @@ img{max-width:100%;border-radius:10px;margin-top:10px}
 </div>
 
 <div class="card">
-<h2>Abrechnung prüfen</h2>
+<div class="ab-title-row"><h2>Abrechnung prüfen</h2><button id="abHelpOpen" class="ab-help-button" type="button" aria-label="Erklärung zur Abrechnung öffnen" title="So findest du die Werte">i</button></div>
 <div class="g ab-fields" style="margin-top:12px">
 <div class="ab-field"><label class="ab-label">Stunden laut Abrechnung</label><input type="number" id="ah" inputmode="decimal" step="0.01" placeholder="z. B. 42,5"><small class="ab-hint">&nbsp;</small></div>
 <div class="ab-field"><label class="ab-label">Kilometergeld laut Abrechnung (€)</label><input type="number" id="akb" inputmode="decimal" step="0.01" placeholder="z. B. 365,00"><small class="ab-hint" id="kmcalc">(bei 0,30 €/km)</small></div>
@@ -82,6 +143,20 @@ img{max-width:100%;border-radius:10px;margin-top:10px}
 </div>
 <div class="card"><h2>Sicherung auf dem Handy</h2><div class="g"><button id="bkb">Sicherung speichern</button><button id="bkr">Sicherung einlesen</button></div><input type="file" id="bkf" accept=".json,application/json,text/plain" style="display:none"><div id="bkw" style="display:none;margin-bottom:10px"><label>Falls der Download nicht klappt: Text kopieren und selbst speichern (z. B. in einer Notiz). Zum Einlesen hier einfügen.</label><textarea id="bkt" rows="5" style="width:100%;box-sizing:border-box;font:12px ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)"></textarea><button id="bkx" style="margin-top:8px">Text einlesen</button></div><div class="empty" id="bks">Speichert alle Einträge als Datei. Mit „Einlesen“ holst du sie später zurück.</div></div>
 </main>
+</div>
+
+<div class="tutorial-backdrop" id="abTutorial" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" aria-hidden="true">
+ <div class="tutorial-dialog">
+  <div class="tutorial-top"><div class="tutorial-brand">Tour<span>Saldo</span> · Kurzanleitung</div><button class="tutorial-close" id="tutorialClose" type="button" aria-label="Schließen">×</button></div>
+  <div class="tutorial-progress"><div class="tutorial-progress-fill" id="tutorialProgressFill"></div></div>
+  <div class="tutorial-step-label" id="tutorialStepLabel">Schritt 1 von 4</div>
+  <h3 id="tutorialTitle">Stunden auf der Abrechnung finden</h3>
+  <div id="tutorialContent"></div>
+  <div class="tutorial-nav"><button class="tutorial-prev" id="tutorialPrev" type="button">Zurück</button><button class="tutorial-next" id="tutorialNext" type="button">Weiter</button></div>
+  <div class="tutorial-step-dots" id="tutorialDots" aria-hidden="true"><span class="active"></span><span></span><span></span><span></span></div>
+ </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // Supabase-Projektdaten hier eintragen. Nur Project URL und Publishable Key verwenden.
@@ -171,14 +246,14 @@ $('bkr').onclick=function(){$('bkf').click()};
 $('bkf').onchange=function(ev){var fl=ev.target.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){bkMerge(rd.result)};rd.readAsText(fl);ev.target.value=''};
 $('bkx').onclick=function(){bkMerge($('bkt').value)};
 var supabaseUser=null,cloudReady=false,pt=null;
-function setSt(t){var c=document.getElementById("cl");if(c)c.textContent=t}
+function setSt(t){var c=document.getElementById("authMessage");if(c)c.textContent=t;}
 function authMsg(t){var c=$("authMessage");if(c)c.textContent=t}
 function setAuthUI(user){
  var signedIn=!!user;
- $("authSignedOut").style.display=signedIn?"none":"block";
- $("authSignedIn").style.display=signedIn?"block":"none";
- $("authUserLabel").textContent=signedIn?(user.email||"Angemeldet"):"";
+ $("loginView").style.display=signedIn?"none":"flex";
+ $("appView").style.display=signedIn?"block":"none";
 }
+
 function cloudPayload(){var c={entries:S.entries,rev:S.rev||Date.now(),stm:{}};for(var m in S.stm){var o=Object.assign({},S.stm[m]);delete o.img;c.stm[m]=o}return c}
 function mergeCloudData(remote){
  // Cloud-Daten dieses Benutzers ersetzen den Arbeitsspeicher vollständig.
@@ -207,14 +282,13 @@ async function handleAuth(user){
  // Isoliere den Speicher strikt nach Benutzer-ID. Keine alten gemeinsamen Browserdaten laden.
  S={entries:[],stm:{},rev:Date.now()};
  KEY=supabaseUser?"abruf-v1-user-"+supabaseUser.id:"abruf-v1-guest";
- setAuthUI(supabaseUser);
+ setAuthUI(null);
  if(supabaseUser){
   setSt("☁ Lade deine persönlichen TourSaldo-Daten …");
-  try{await loadCloud();cloudReady=true}
-  catch(e){console.error(e);setSt("Supabase-Fehler: "+(e.message||"Daten konnten nicht geladen werden"))}
+  try{await loadCloud();cloudReady=true;setAuthUI(supabaseUser)}
+  catch(e){console.error(e);setSt("Supabase-Fehler: "+(e.message||"Daten konnten nicht geladen werden"));setAuthUI(null)}
  } else {
-  render();
-  setSt("Nicht angemeldet – bitte anmelden, um persönliche Tourdaten zu sehen.");
+  setAuthUI(null);
  }
 }
 async function initSupabase(){
@@ -239,7 +313,7 @@ $("authSignup").onclick=async function(){
  if(password.length<6){authMsg("Das Passwort muss mindestens 6 Zeichen haben.");return}
  if(!supabaseClient){authMsg("Supabase ist noch nicht eingerichtet.");return}
  var r=await supabaseClient.auth.signUp({email:email,password:password});
- authMsg(r.error?r.error.message:(r.data.session?"Konto erstellt und angemeldet.":"Konto erstellt. Bitte bestätige deine E-Mail über den zugesandten Link."));
+ authMsg(r.error?r.error.message:(r.data.session?"Konto erstellt und angemeldet.":"Konto erstellt. Bitte anmelden."));
  if(!r.error&&r.data.user)await handleAuth(r.data.user);
 };
 $("authLogout").onclick=async function(){if(!supabaseClient)return;var r=await supabaseClient.auth.signOut();if(r.error)authMsg(r.error.message);else{authMsg("Du bist abgemeldet.");await handleAuth(null)}};
@@ -337,6 +411,34 @@ $("list").addEventListener("click",function(ev){
  $("d").scrollIntoView({behavior:"smooth",block:"center"});
 });
 ["ah","akb","ak","rh","rk","ab"].forEach(function(i){$(i).oninput=compare});
+
+
+// Interaktive Abrechnungs-Anleitung: jeder Schritt bleibt stehen, bis Weiter gedrückt wird.
+var tutorialStep=0;
+var tutorialPages=[
+ {title:"Stunden auf der Abrechnung finden",html:'<p class="tutorial-copy">Suche oben auf deiner Lohnabrechnung den Abschnitt <b>„Entgelt“</b>. In der Zeile <b>„Lohn“</b> findest du die Stunden in der Spalte <b>„Menge“</b>.</p><div class="tutorial-example"><div class="tutorial-example-title">Entgelt</div><div class="tutorial-row"><span>Bezeichnung · Kennz. · Menge</span><b>Betrag</b></div><div class="tutorial-row highlight"><span>Lohn · LSG · <span class="tutorial-value">44,83</span></span><b>627,62 €</b></div></div><div class="tutorial-callout"><b>Für das Beispiel:</b> 44,83 Stunden. Übernimm bei deiner eigenen Abrechnung den Wert aus der Spalte „Menge“.</div>'},
+ {title:"Kilometergeld finden",html:'<p class="tutorial-copy">Suche weiter unten den Abschnitt <b>„Persönliche Be-/Abzüge“</b>. In der Zeile <b>„Kilometergeld / Erstattung Dienstfahrten“</b> steht rechts der Euro-Betrag.</p><div class="tutorial-example"><div class="tutorial-example-title">Persönliche Be-/Abzüge</div><div class="tutorial-row highlight"><span>Kilometergeld / Erstattung Dienstfahrten</span><strong class="tutorial-value">415,80 €</strong></div><div class="tutorial-row"><span>Sachbezug bis 50 €</span><b>-24,00 €</b></div></div><div class="tutorial-callout"><b>Wichtig:</b> Übernimm den Betrag in Euro – im Beispiel 415,80 €. Nicht den Auszahlungsbetrag und nicht die Kilometerzahl.</div>'},
+ {title:"Beide Werte in TourSaldo eintragen",html:'<p class="tutorial-copy">Gehe in TourSaldo zum Bereich <b>„Abrechnung prüfen“</b>. Trage die Stunden links und das Kilometergeld rechts ein.</p><div class="tutorial-fields"><div class="tutorial-field"><small>Stunden laut Abrechnung</small><strong>44,83</strong></div><div class="tutorial-field"><small>Kilometergeld laut Abrechnung (€)</small><strong>415,80</strong></div></div><div class="tutorial-callout">Das sind Beispielwerte aus der gezeigten Abrechnung. Bei dir können die Zahlen natürlich anders sein. Gib sie ohne „h“ oder „€“ ein.</div>'},
+ {title:"Ergebnis ansehen",html:'<p class="tutorial-copy">Sobald du die Werte eingibst, vergleicht TourSaldo sie automatisch mit deinen erfassten Einsätzen. Die Abweichung wird direkt darunter angezeigt.</p><div class="tutorial-example"><div class="tutorial-example-title">Abrechnung prüfen</div><div class="tutorial-row"><span>Stunden laut Abrechnung</span><strong class="tutorial-value">44,83 h</strong></div><div class="tutorial-row"><span>Kilometergeld laut Abrechnung</span><strong class="tutorial-value">415,80 €</strong></div></div><div class="tutorial-callout"><b>Fertig!</b> Schließe die Anleitung und trage deine eigenen Werte in die beiden Felder ein. Du kannst die Erklärung jederzeit über das kleine „i“ wieder öffnen.</div>'}
+];
+function showTutorialStep(){
+ var page=tutorialPages[tutorialStep];
+ $("tutorialStepLabel").textContent="Schritt "+(tutorialStep+1)+" von "+tutorialPages.length;
+ $("tutorialTitle").textContent=page.title;
+ $("tutorialContent").innerHTML=page.html;
+ $("tutorialProgressFill").style.width=((tutorialStep+1)/tutorialPages.length*100)+"%";
+ $("tutorialPrev").style.visibility=tutorialStep===0?"hidden":"visible";
+ $("tutorialNext").textContent=tutorialStep===tutorialPages.length-1?"Fertig":"Weiter";
+ Array.prototype.forEach.call($("tutorialDots").children,function(dot,i){dot.className=i===tutorialStep?"active":""});
+}
+function openTutorial(){tutorialStep=0;showTutorialStep();$("abTutorial").classList.add("open");$("abTutorial").setAttribute("aria-hidden","false");document.body.style.overflow="hidden";$("tutorialClose").focus()}
+function closeTutorial(){$("abTutorial").classList.remove("open");$("abTutorial").setAttribute("aria-hidden","true");document.body.style.overflow="";$("abHelpOpen").focus()}
+$("abHelpOpen").addEventListener("click",openTutorial);
+$("tutorialClose").addEventListener("click",closeTutorial);
+$("tutorialPrev").addEventListener("click",function(){if(tutorialStep>0){tutorialStep--;showTutorialStep()}});
+$("tutorialNext").addEventListener("click",function(){if(tutorialStep<tutorialPages.length-1){tutorialStep++;showTutorialStep()}else closeTutorial()});
+$("abTutorial").addEventListener("click",function(e){if(e.target===$("abTutorial"))closeTutorial()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("abTutorial").classList.contains("open"))closeTutorial()});
 
 render();
 initSupabase().catch(function(e){console.error(e);setSt("Supabase konnte nicht gestartet werden: "+(e.message||"Unbekannter Fehler"))});
