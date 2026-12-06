@@ -38,7 +38,9 @@ body{background:linear-gradient(145deg,#f8fbff 0%,#edf6ff 58%,#e7f4fb 100%);}
 .login-tagline{font-size:clamp(15px,3vw,21px);color:#4b5b70;margin-top:12px}
 .login-chart{width:min(100%,540px);height:132px;margin:10px auto 0;display:block;opacity:.92}
 .login-card{width:min(100%,480px);box-sizing:border-box;background:rgba(255,255,255,.92);border:1px solid rgba(193,211,228,.9);border-radius:26px;padding:30px 28px 28px;box-shadow:0 18px 55px rgba(27,75,115,.14);position:relative;z-index:2;backdrop-filter:blur(8px)}
-.login-card h2{font-size:28px;text-align:center;color:#142d49;margin:0 0 24px}
+.login-card h2{font-size:28px;text-align:center;color:#142d49;margin:0}
+.login-heading-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 24px}
+.login-heading-row .ab-help-button{margin:0;flex:0 0 30px}
 .login-card .login-field{margin-bottom:14px}.login-card label{font-size:13px;color:#64748b;margin-bottom:5px}
 .login-card input{height:52px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px 15px;color:#142d49}
 .login-card button{height:50px;border-radius:12px;background:linear-gradient(90deg,#078d91,#079f9a);font-size:16px;margin-top:5px}
@@ -92,7 +94,7 @@ body{background:linear-gradient(145deg,#f8fbff 0%,#edf6ff 58%,#e7f4fb 100%);}
   <svg class="login-chart" viewBox="0 0 540 132" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13b9c1" stop-opacity=".22"/><stop offset="1" stop-color="#13b9c1" stop-opacity="0"/></linearGradient></defs><path d="M0 112 L55 84 L105 94 L160 62 L213 78 L264 53 L315 66 L372 34 L425 46 L480 15 L540 4 L540 132 L0 132Z" fill="url(#chartFill)"/><path d="M0 112 L55 84 L105 94 L160 62 L213 78 L264 53 L315 66 L372 34 L425 46 L480 15 L540 4" fill="none" stroke="#12b8bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#12b8bd"><circle cx="55" cy="84" r="4"/><circle cx="105" cy="94" r="4"/><circle cx="160" cy="62" r="4"/><circle cx="213" cy="78" r="4"/><circle cx="264" cy="53" r="4"/><circle cx="315" cy="66" r="4"/><circle cx="372" cy="34" r="4"/><circle cx="425" cy="46" r="4"/><circle cx="480" cy="15" r="4"/><circle cx="540" cy="4" r="4"/></g></svg>
  </div>
  <div class="login-card">
-  <h2>Anmelden</h2>
+  <div class="login-heading-row"><h2>Anmelden</h2></div>
   <div class="login-field"><label for="authEmail">E-Mail-Adresse</label><input id="authEmail" type="email" autocomplete="username" placeholder="name@beispiel.de"></div>
   <div class="login-field"><label for="authPassword">Passwort</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Dein Passwort"></div>
   <button id="authLogin" type="button">Anmelden</button>
@@ -100,7 +102,7 @@ body{background:linear-gradient(145deg,#f8fbff 0%,#edf6ff 58%,#e7f4fb 100%);}
   <button class="login-secondary" id="authSignup" type="button">Konto erstellen</button>
   <div id="authMessage" class="login-message" role="status" aria-live="polite"></div>
  </div>
- <div class="login-foot">Deine Tourdaten sicher und persönlich gespeichert.<br><span style="display:inline-block;margin-top:12px;font-size:11px;opacity:.75">© 2026 Ben Sichert</span></div>
+ <div class="login-foot">Deine Tourdaten sicher und persönlich gespeichert.</div>
 </section>
 <div id="appView" style="display:none">
 <main>
@@ -148,7 +150,7 @@ body{background:linear-gradient(145deg,#f8fbff 0%,#edf6ff 58%,#e7f4fb 100%);}
 </div>
 
 <div class="backup-info-backdrop" id="backupInfoModal" role="dialog" aria-modal="true" aria-labelledby="backupInfoTitle"><div class="backup-info-dialog"><h3 id="backupInfoTitle">Wie werden meine Daten gespeichert?</h3><p>Wenn du angemeldet bist, speichert TourSaldo deine Tourdaten automatisch online in deiner persönlichen Datenbank (Cloud). So kannst du sie auch auf anderen Geräten nutzen.</p>
-  <p>Deine Tourdaten sind deinem persönlichen Konto zugeordnet und für andere Nutzer nicht sichtbar. Ich (Ben) kann sie über die TourSaldo-App ebenfalls nicht einsehen. Ich sehe lediglich deine E-Mail-Adresse und dass du angemeldet bist. Als Betreiber des Datenbankprojekts besteht allerdings technisch ein Zugriff auf die Datenbank.</p><p>Zusätzlich kannst du mit „Sicherung speichern“ freiwillig eine Kopie deiner Daten als JSON-Datei direkt auf deinem Handy ablegen. Das ist eine zusätzliche persönliche Sicherung.</p><p>Mit „Sicherung einlesen“ kannst du eine zuvor gespeicherte JSON-Datei wieder in TourSaldo übernehmen.</p><button id="backupInfoClose" type="button">Alles klar</button></div></div>
+  <p>Deine Tourdaten sind deinem persönlichen Konto zugeordnet und für andere Nutzer nicht sichtbar. Ich kann sie über die TourSaldo-App ebenfalls nicht einsehen. Ich sehe lediglich deine E-Mail-Adresse und dass du angemeldet bist. Als Betreiber des Datenbankprojekts besteht allerdings technisch ein Zugriff auf die Datenbank.</p><p>Zusätzlich kannst du mit „Sicherung speichern“ freiwillig eine Kopie deiner Daten als JSON-Datei direkt auf deinem Handy ablegen. Das ist eine zusätzliche persönliche Sicherung.</p><p>Mit „Sicherung einlesen“ kannst du eine zuvor gespeicherte JSON-Datei wieder in TourSaldo übernehmen.</p><button id="backupInfoClose" type="button">Alles klar</button></div></div>
 <div class="tutorial-backdrop" id="abTutorial" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" aria-hidden="true">
  <div class="tutorial-dialog">
   <div class="tutorial-top"><div class="tutorial-brand">Tour<span>Saldo</span> · Kurzanleitung</div><button class="tutorial-close" id="tutorialClose" type="button" aria-label="Schließen">×</button></div>
