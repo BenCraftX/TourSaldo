@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TourSaldo</title>
+<title>SPuSI – Touren erfassen</title>
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mu:#6b6a64;--ac:#1f6f5c;--ac2:#fff;--bd:#e2e0d8;--ok:#1f7a3d;--bad:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#212120;--tx:#f0efe9;--mu:#a2a199;--ac:#4cc0a3;--ac2:#0d1f1a;--bd:#33332f;--ok:#6fd08c;--bad:#ff8a80;color-scheme:dark}}
@@ -27,10 +27,18 @@ button.s{background:transparent;color:var(--mu);width:auto;padding:4px 8px;font-
 img{max-width:100%;border-radius:10px;margin-top:10px}
 .empty{color:var(--mu);font-size:14px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 12px}.topbar h1{margin:0}.topbar-actions{display:flex;align-items:center;gap:8px}.logout-btn{width:auto;padding:9px 13px;border-radius:999px;background:transparent;color:var(--mu);border:1px solid var(--bd);font-size:13px}.stats-btn{width:auto;padding:9px 14px;border-radius:999px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.08)}.stats-panel{border-color:var(--bd);background:var(--card)}.stats-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.stats-head h2{margin:0;font-size:17px}.stats-head small{color:var(--mu)}.stats-head select{border:1px solid var(--bd);border-radius:9px;padding:7px 9px;background:var(--bg);color:var(--tx);font:inherit}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat-tile{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;min-width:0}.stat-tile .num{display:block;font-size:22px;font-weight:750;letter-spacing:-.4px;line-height:1.2;overflow-wrap:anywhere}.stat-tile .cap{display:block;color:var(--mu);font-size:12px;margin-top:5px}.stats-subtitle{font-weight:650;font-size:14px;margin:17px 0 8px}.month-line{display:grid;grid-template-columns:74px 1fr 80px;gap:8px;align-items:center;padding:6px 0;font-size:12px}.month-track{height:8px;background:var(--bd);border-radius:99px;overflow:hidden}.month-fill{height:100%;background:var(--ac);border-radius:99px}.month-val{text-align:right;font-variant-numeric:tabular-nums;color:var(--mu)}.year-balance{margin-top:12px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}.year-balance h3{font-size:14px;margin:0 0 8px}.year-balance .yb-row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:13px}.year-balance .yb-row strong{font-weight:800}.year-balance .yb-note{font-size:11px;color:var(--mu);margin-top:5px}
-/* Anmeldestartseite im hellen TourSaldo-Grün */
+/* Anmeldestartseite im hellen Grün */
 body{background:var(--bg)}
 .login-view{min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 18px 26px;position:relative;overflow:hidden;background:linear-gradient(145deg,#fbfcf8 0%,#f3f6ef 58%,#edf3e9 100%)}
 .login-menu-mark{position:absolute;top:24px;left:22px;width:34px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.login-info-button{position:absolute;top:20px;right:22px;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid #cbd9c9;background:rgba(255,255,255,.82);color:#1f6f5c;font-family:Georgia,serif;font-size:21px;font-weight:700;line-height:1;z-index:3;box-shadow:0 2px 8px rgba(40,65,43,.08)}
+.login-info-backdrop{position:fixed;inset:0;z-index:1200;background:rgba(20,35,27,.56);display:none;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+.login-info-backdrop.open{display:flex}
+.login-info-dialog{width:min(100%,430px);box-sizing:border-box;background:#fff;color:#20211f;border:1px solid #e2e0d8;border-radius:20px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.24)}
+.login-info-dialog h3{margin:0 0 10px;font-size:21px;color:#1f6f5c}
+.login-info-dialog p,.login-info-dialog li{font-size:14px;line-height:1.5;color:#55564f}
+.login-info-dialog ul{padding-left:20px;margin:10px 0 16px}
+.login-info-dialog button{background:#1f6f5c;color:#fff;height:46px;margin-top:6px}
 .login-menu-mark span{height:4px;border-radius:8px;background:#1f6f5c;width:100%}
 .login-brand{width:min(100%,560px);text-align:center;position:relative;z-index:1;margin:24px 0 28px}
 .login-logo{display:flex;align-items:center;justify-content:center;gap:12px;color:#20211f;font-size:clamp(38px,8vw,62px);font-weight:800;letter-spacing:-2.5px;line-height:1.05}
@@ -48,7 +56,7 @@ body{background:var(--bg)}
 .login-card .login-message{min-height:18px;text-align:center;font-size:12px;color:#6b6a64;margin-top:12px}
 .login-foot{position:relative;z-index:1;color:#6b6a64;font-size:12px;margin-top:20px;text-align:center}
 #appView{background:var(--bg);min-height:100vh}
-@media(max-width:520px){.login-view{justify-content:flex-start;padding-top:58px}.login-menu-mark{top:18px;left:18px}.login-brand{margin:30px 0 20px}.login-logo{gap:8px;letter-spacing:-1.8px}.login-card{padding:25px 20px;border-radius:21px}.login-card h2{font-size:24px}}
+@media(max-width:520px){.login-view{justify-content:flex-start;padding-top:58px}.login-menu-mark{top:18px;left:18px}.login-info-button{top:14px;right:18px}.login-brand{margin:30px 0 20px}.login-logo{gap:8px;letter-spacing:-1.8px}.login-card{padding:25px 20px;border-radius:21px}.login-card h2{font-size:24px}}
 
 /* Schritt-für-Schritt-Hilfe zur Abrechnung */
 .backup-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.backup-title h2{margin:0}
@@ -88,25 +96,41 @@ body{background:var(--bg)}
 </head>
 <body>
 <section class="login-view" id="loginView">
+ <button class="login-info-button" id="loginInfoOpen" type="button" aria-label="Informationen zu SPuSI" title="Was ist SPuSI?">i</button>
  <div class="login-menu-mark" aria-hidden="true"><span></span><span></span><span></span></div>
  <div class="login-brand">
-  <div class="login-logo"><svg class="login-rings" viewBox="0 0 88 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="25" stroke="#1f6f5c" stroke-width="9"/><circle cx="56" cy="32" r="25" stroke="#78a943" stroke-width="9"/></svg><span class="brand-name">Tour<span>Saldo</span></span></div>
-  <div class="login-tagline">Touren erfassen · Abrechnung im Blick</div>
+  <div class="login-logo"><svg class="login-rings" viewBox="0 0 88 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="25" stroke="#1f6f5c" stroke-width="9"/><circle cx="56" cy="32" r="25" stroke="#78a943" stroke-width="9"/></svg><span class="brand-name">SPuSI</span></div>
+  <div class="login-tagline">Touren erfassen</div>
  </div>
  <div class="login-card">
   <div class="login-heading-row"><h2>Anmelden</h2></div>
   <div class="login-field"><label for="authEmail">E-Mail-Adresse</label><input id="authEmail" type="email" autocomplete="username" placeholder="name@beispiel.de"></div>
   <div class="login-field"><label for="authPassword">Passwort</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Dein Passwort"></div>
   <button id="authLogin" type="button">Anmelden</button>
-  <div style="text-align:center;color:#64748b;font-size:13px;margin:18px 0 4px">Neu bei TourSaldo?</div>
+  <div style="text-align:center;color:#64748b;font-size:13px;margin:18px 0 4px">Neu bei SPuSI?</div>
   <button class="login-secondary" id="authSignup" type="button">Konto erstellen</button>
   <div id="authMessage" class="login-message" role="status" aria-live="polite"></div>
  </div>
- <div class="login-foot">Deine Tourdaten sicher und persönlich gespeichert.</div>
+ <div class="login-foot">Deine Touren. Deine Übersicht. Dein persönlicher Bereich.</div>
 </section>
+<div class="login-info-backdrop" id="loginInfoModal" role="dialog" aria-modal="true" aria-labelledby="loginInfoTitle">
+ <div class="login-info-dialog">
+  <h3 id="loginInfoTitle">Was ist SPuSI?</h3>
+  <p>SPuSI ist deine persönliche App zum Erfassen und Verwalten deiner Touren.</p>
+  <ul>
+   <li>Touren und Arbeitszeiten eintragen</li>
+   <li>Monatliche Übersichten deiner Einsätze ansehen</li>
+   <li>Deine Abrechnung mit den erfassten Touren vergleichen</li>
+   <li>Deine Daten im persönlichen Konto speichern und auf anderen Geräten nutzen</li>
+   <li>Zusätzlich eine Sicherung auf deinem Handy ablegen</li>
+  </ul>
+  <p>Die Daten der Nutzer sind voneinander getrennt und nicht für andere Nutzer sichtbar.</p>
+  <button id="loginInfoClose" type="button">Alles klar</button>
+ </div>
+</div>
 <div id="appView" style="display:none">
 <main>
-<div class="topbar"><h1>TourSaldo</h1><div class="topbar-actions"><button id="statsToggle" class="stats-btn" type="button">Statistik</button><button id="authLogout" class="logout-btn" type="button">Abmelden</button></div></div>
+<div class="topbar"><h1>SPuSI</h1><div class="topbar-actions"><button id="statsToggle" class="stats-btn" type="button">Statistik</button><button id="authLogout" class="logout-btn" type="button">Abmelden</button></div></div>
 <div class="card stats-panel" id="statsPanel" style="display:none">
  <div class="stats-head"><div><h2>Jahresstatistik</h2><small id="statsYearLabel">2026</small></div><select id="statsYear" aria-label="Jahr"></select></div>
  <div class="stats-grid" id="statsGrid"></div>
@@ -149,8 +173,8 @@ body{background:var(--bg)}
 </main>
 </div>
 
-<div class="backup-info-backdrop" id="backupInfoModal" role="dialog" aria-modal="true" aria-labelledby="backupInfoTitle"><div class="backup-info-dialog"><h3 id="backupInfoTitle">Wie werden meine Daten gespeichert?</h3><p>Wenn du angemeldet bist, speichert TourSaldo deine Tourdaten automatisch online in deiner persönlichen Datenbank (Cloud). So kannst du sie auch auf anderen Geräten nutzen.</p>
-  <p>Deine Tourdaten sind deinem persönlichen Konto zugeordnet und für andere Nutzer nicht sichtbar. Ich kann sie über die TourSaldo-App ebenfalls nicht einsehen. Ich sehe lediglich deine E-Mail-Adresse und dass du angemeldet bist. Als Betreiber des Datenbankprojekts besteht allerdings technisch ein Zugriff auf die Datenbank.</p><p>Zusätzlich kannst du mit „Sicherung speichern“ freiwillig eine Kopie deiner Daten als JSON-Datei direkt auf deinem Handy ablegen. Das ist eine zusätzliche persönliche Sicherung.</p><p>Mit „Sicherung einlesen“ kannst du eine zuvor gespeicherte JSON-Datei wieder in TourSaldo übernehmen.</p><button id="backupInfoClose" type="button">Alles klar</button></div></div>
+<div class="backup-info-backdrop" id="backupInfoModal" role="dialog" aria-modal="true" aria-labelledby="backupInfoTitle"><div class="backup-info-dialog"><h3 id="backupInfoTitle">Wie werden meine Daten gespeichert?</h3><p>Wenn du angemeldet bist, speichert SPuSI deine Tourdaten automatisch online in deiner persönlichen Datenbank (Cloud). So kannst du sie auch auf anderen Geräten nutzen.</p>
+  <p>Deine Tourdaten sind deinem persönlichen Konto zugeordnet und für andere Nutzer nicht sichtbar. Ich kann sie über die SPuSI-App ebenfalls nicht einsehen. Ich sehe lediglich deine E-Mail-Adresse und dass du angemeldet bist. Als Betreiber des Datenbankprojekts besteht allerdings technisch ein Zugriff auf die Datenbank.</p><p>Zusätzlich kannst du mit „Sicherung speichern“ freiwillig eine Kopie deiner Daten als JSON-Datei direkt auf deinem Handy ablegen. Das ist eine zusätzliche persönliche Sicherung.</p><p>Mit „Sicherung einlesen“ kannst du eine zuvor gespeicherte JSON-Datei wieder in SPuSI übernehmen.</p><button id="backupInfoClose" type="button">Alles klar</button></div></div>
 <div class="tutorial-backdrop" id="abTutorial" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" aria-hidden="true">
  <div class="tutorial-dialog">
   <div class="tutorial-top"><div class="tutorial-brand">Tour<span>Saldo</span> · Kurzanleitung</div><button class="tutorial-close" id="tutorialClose" type="button" aria-label="Schließen">×</button></div>
@@ -188,7 +212,7 @@ function drawImg(){
  var cv=document.createElement('canvas');cv.width=W*SC;cv.height=H*SC;var x=cv.getContext('2d');x.scale(SC,SC);
  var FF='system-ui,-apple-system,Segoe UI,Arial,sans-serif';
  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#1f6f5c';x.fillRect(0,0,W,12);
- x.textBaseline='middle';x.textAlign='left';x.fillStyle='#1d1d1b';x.font='700 38px '+FF;x.fillText('TourSaldo',40,62);
+ x.textBaseline='middle';x.textAlign='left';x.fillStyle='#1d1d1b';x.font='700 38px '+FF;x.fillText('SPuSI',40,62);
  x.fillStyle='#6b6a64';x.font='400 24px '+FF;x.fillText(MONTH_NAMES[+m.slice(5)-1]+' '+m.slice(0,4),40,102);
  var y=140,c=y+RH/2;
  x.fillStyle='#1f6f5c';x.fillRect(30,y,W-60,RH);x.fillStyle='#fff';x.font='600 20px '+FF;
@@ -214,10 +238,10 @@ function drawImg(){
    if(r[0].indexOf('Jahresbilanz')===0){x.font='700 20px '+FF;x.fillStyle=r[5]>=0?'#1f7a3d':'#b3261e';var hs='Std.: '+(r[5]>0?'+':r[5]<0?'−':'')+f(Math.abs(r[5]),2);x.fillText(hs,570,cy);var kmValue=Number(r[6]);x.fillStyle=kmValue<0?'#b3261e':kmValue>0?'#1f7a3d':'#555555';var ks='km: '+(kmValue>0?'+':kmValue<0?'−':'')+f(Math.abs(kmValue),1);x.fillText(ks,860,cy)}else{x.fillStyle=r[4]?'#1f7a3d':(r[5]>0?'#1f7a3d':'#b3261e');x.font='700 20px '+FF;x.fillText(r[3],860,cy)}y+=RH})}
  CV=cv;$('exi').src=cv.toDataURL('image/png');
 }
-$('expng').onclick=function(){if(!CV)return;CV.toBlob(function(b){if(!b){alert("PNG konnte nicht erstellt werden.");return}downloadFile("TourSaldo-"+$("mon").value+".png",b,"image/png")},'image/png')}
+$('expng').onclick=function(){if(!CV)return;CV.toBlob(function(b){if(!b){alert("PNG konnte nicht erstellt werden.");return}downloadFile("SPuSI-"+$("mon").value+".png",b,"image/png")},'image/png')}
 function sg(d,n){return (d>0.0049?"+":"")+f(d,n)}
 function buildEx(){
- var L=cur(),m=$("mon").value,tm=0,tk=0,t="TourSaldo – "+MONTH_NAMES[+m.slice(5)-1]+" "+m.slice(0,4)+"\n\n",c="\ufeffDatum;Von;Bis;Stunden;km;Route\n";
+ var L=cur(),m=$("mon").value,tm=0,tk=0,t="SPuSI – "+MONTH_NAMES[+m.slice(5)-1]+" "+m.slice(0,4)+"\n\n",c="\ufeffDatum;Von;Bis;Stunden;km;Route\n";
  L.forEach(function(e){var dt=e.d.split("-"),ds=dt[2]+"."+dt[1]+"."+dt[0];tm+=mins(e);tk+=e.k;
   t+=ds+"  "+e.v+"–"+e.b+"  "+f(mins(e)/60,2)+" Std.  "+f(e.k,1)+" km"+(e.r?"  "+e.r:"")+"\n";
   c+=ds+";"+e.v+";"+e.b+";"+f(mins(e)/60,2)+";"+f(e.k,1)+";"+(e.r||"").replace(/;/g,",")+"\n"});
@@ -244,10 +268,13 @@ function bkMerge(txt){
  for(m in (r.stm||{})){var o=S.stm[m]||{},i=r.stm[m]||{};for(k in i)if(!o[k])o[k]=i[k];S.stm[m]=o}
  save();render();$('bks').textContent='Sicherung eingelesen: '+n+' Einträge hinzugefügt.';
 }
-$('bkb').onclick=function(){var t=bkData(),fn='TourSaldo-Sicherung-'+today+'.json';try{downloadFile(fn,t,'application/json;charset=utf-8');$('bks').textContent='Sicherung wird heruntergeladen. Bitte im Download-Ordner prüfen.'}catch(e){$('bkt').value=t;$('bkw').style.display='block';$('bks').textContent='Download nicht möglich. Kopiere den Text und speichere ihn z. B. in einer Notiz.'}}
+$('bkb').onclick=function(){var t=bkData(),fn='SPuSI-Sicherung-'+today+'.json';try{downloadFile(fn,t,'application/json;charset=utf-8');$('bks').textContent='Sicherung wird heruntergeladen. Bitte im Download-Ordner prüfen.'}catch(e){$('bkt').value=t;$('bkw').style.display='block';$('bks').textContent='Download nicht möglich. Kopiere den Text und speichere ihn z. B. in einer Notiz.'}}
 $('bkr').onclick=function(){$('bkf').click()};
 $('bkf').onchange=function(ev){var fl=ev.target.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){bkMerge(rd.result)};rd.readAsText(fl);ev.target.value=''};
 $('bkx').onclick=function(){bkMerge($('bkt').value)};
+$('loginInfoOpen').onclick=function(){$('loginInfoModal').classList.add('open')};
+$('loginInfoClose').onclick=function(){$('loginInfoModal').classList.remove('open')};
+$('loginInfoModal').onclick=function(e){if(e.target===$('loginInfoModal'))$('loginInfoModal').classList.remove('open')};
 $('backupInfo').onclick=function(){$('backupInfoModal').classList.add('open')};
 $('backupInfoClose').onclick=function(){$('backupInfoModal').classList.remove('open')};
 $('backupInfoModal').onclick=function(e){if(e.target===$('backupInfoModal'))$('backupInfoModal').classList.remove('open')};
@@ -269,7 +296,7 @@ function mergeCloudData(remote){
 }
 async function loadCloud(){
  if(!supabaseClient||!supabaseUser)return;
- setSt("☁ Lade deine TourSaldo-Daten …");
+ setSt("☁ Lade deine SPuSI-Daten …");
  var result=await supabaseClient.from("toursaldo_data").select("data").eq("user_id",supabaseUser.id).maybeSingle();
  if(result.error)throw result.error;
  if(result.data&&result.data.data){mergeCloudData(result.data.data);}
@@ -290,7 +317,7 @@ async function handleAuth(user){
  KEY=supabaseUser?"abruf-v1-user-"+supabaseUser.id:"abruf-v1-guest";
  setAuthUI(null);
  if(supabaseUser){
-  setSt("☁ Lade deine persönlichen TourSaldo-Daten …");
+  setSt("☁ Lade deine persönlichen SPuSI-Daten …");
   try{await loadCloud();cloudReady=true;setAuthUI(supabaseUser)}
   catch(e){console.error(e);setSt("Supabase-Fehler: "+(e.message||"Daten konnten nicht geladen werden"));setAuthUI(null)}
  } else {
@@ -433,8 +460,8 @@ var tutorialStep=0;
 var tutorialPages=[
  {title:"Stunden auf der Abrechnung finden",html:'<p class="tutorial-copy">Suche oben auf deiner Lohnabrechnung den Abschnitt <b>„Entgelt“</b>. In der Zeile <b>„Lohn“</b> findest du die Stunden in der Spalte <b>„Menge“</b>.</p><div class="tutorial-example"><div class="tutorial-example-title">Entgelt</div><div class="tutorial-row"><span>Bezeichnung · Kennz. · Menge</span><b>Betrag</b></div><div class="tutorial-row highlight"><span>Lohn · LSG · <span class="tutorial-value">44,83</span></span><b>627,62 €</b></div></div><div class="tutorial-callout"><b>Für das Beispiel:</b> 44,83 Stunden. Übernimm bei deiner eigenen Abrechnung den Wert aus der Spalte „Menge“.</div>'},
  {title:"Kilometergeld finden",html:'<p class="tutorial-copy">Suche weiter unten den Abschnitt <b>„Persönliche Be-/Abzüge“</b>. In der Zeile <b>„Kilometergeld / Erstattung Dienstfahrten“</b> steht rechts der Euro-Betrag.</p><div class="tutorial-example"><div class="tutorial-example-title">Persönliche Be-/Abzüge</div><div class="tutorial-row highlight"><span>Kilometergeld / Erstattung Dienstfahrten</span><strong class="tutorial-value">415,80 €</strong></div><div class="tutorial-row"><span>Sachbezug bis 50 €</span><b>-24,00 €</b></div></div><div class="tutorial-callout"><b>Wichtig:</b> Übernimm den Betrag in Euro – im Beispiel 415,80 €. Nicht den Auszahlungsbetrag und nicht die Kilometerzahl.</div>'},
- {title:"Beide Werte in TourSaldo eintragen",html:'<p class="tutorial-copy">Gehe in TourSaldo zum Bereich <b>„Abrechnung prüfen“</b>. Trage die Stunden links und das Kilometergeld rechts ein.</p><div class="tutorial-fields"><div class="tutorial-field"><small>Stunden laut Abrechnung</small><strong>44,83</strong></div><div class="tutorial-field"><small>Kilometergeld laut Abrechnung (€)</small><strong>415,80</strong></div></div><div class="tutorial-callout">Das sind Beispielwerte aus der gezeigten Abrechnung. Bei dir können die Zahlen natürlich anders sein. Gib sie ohne „h“ oder „€“ ein.</div>'},
- {title:"Ergebnis ansehen",html:'<p class="tutorial-copy">Sobald du die Werte eingibst, vergleicht TourSaldo sie automatisch mit deinen erfassten Einsätzen. Die Abweichung wird direkt darunter angezeigt.</p><div class="tutorial-example"><div class="tutorial-example-title">Abrechnung prüfen</div><div class="tutorial-row"><span>Stunden laut Abrechnung</span><strong class="tutorial-value">44,83 h</strong></div><div class="tutorial-row"><span>Kilometergeld laut Abrechnung</span><strong class="tutorial-value">415,80 €</strong></div></div><div class="tutorial-callout"><b>Fertig!</b> Schließe die Anleitung und trage deine eigenen Werte in die beiden Felder ein. Du kannst die Erklärung jederzeit über das kleine „i“ wieder öffnen.</div>'}
+ {title:"Beide Werte in SPuSI eintragen",html:'<p class="tutorial-copy">Gehe in SPuSI zum Bereich <b>„Abrechnung prüfen“</b>. Trage die Stunden links und das Kilometergeld rechts ein.</p><div class="tutorial-fields"><div class="tutorial-field"><small>Stunden laut Abrechnung</small><strong>44,83</strong></div><div class="tutorial-field"><small>Kilometergeld laut Abrechnung (€)</small><strong>415,80</strong></div></div><div class="tutorial-callout">Das sind Beispielwerte aus der gezeigten Abrechnung. Bei dir können die Zahlen natürlich anders sein. Gib sie ohne „h“ oder „€“ ein.</div>'},
+ {title:"Ergebnis ansehen",html:'<p class="tutorial-copy">Sobald du die Werte eingibst, vergleicht SPuSI sie automatisch mit deinen erfassten Einsätzen. Die Abweichung wird direkt darunter angezeigt.</p><div class="tutorial-example"><div class="tutorial-example-title">Abrechnung prüfen</div><div class="tutorial-row"><span>Stunden laut Abrechnung</span><strong class="tutorial-value">44,83 h</strong></div><div class="tutorial-row"><span>Kilometergeld laut Abrechnung</span><strong class="tutorial-value">415,80 €</strong></div></div><div class="tutorial-callout"><b>Fertig!</b> Schließe die Anleitung und trage deine eigenen Werte in die beiden Felder ein. Du kannst die Erklärung jederzeit über das kleine „i“ wieder öffnen.</div>'}
 ];
 function showTutorialStep(){
  var page=tutorialPages[tutorialStep];
