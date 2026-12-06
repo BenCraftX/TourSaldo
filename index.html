@@ -27,28 +27,28 @@ button.s{background:transparent;color:var(--mu);width:auto;padding:4px 8px;font-
 img{max-width:100%;border-radius:10px;margin-top:10px}
 .empty{color:var(--mu);font-size:14px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 12px}.topbar h1{margin:0}.topbar-actions{display:flex;align-items:center;gap:8px}.logout-btn{width:auto;padding:9px 13px;border-radius:999px;background:transparent;color:var(--mu);border:1px solid var(--bd);font-size:13px}.stats-btn{width:auto;padding:9px 14px;border-radius:999px;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.08)}.stats-panel{border-color:var(--bd);background:var(--card)}.stats-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.stats-head h2{margin:0;font-size:17px}.stats-head small{color:var(--mu)}.stats-head select{border:1px solid var(--bd);border-radius:9px;padding:7px 9px;background:var(--bg);color:var(--tx);font:inherit}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat-tile{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;min-width:0}.stat-tile .num{display:block;font-size:22px;font-weight:750;letter-spacing:-.4px;line-height:1.2;overflow-wrap:anywhere}.stat-tile .cap{display:block;color:var(--mu);font-size:12px;margin-top:5px}.stats-subtitle{font-weight:650;font-size:14px;margin:17px 0 8px}.month-line{display:grid;grid-template-columns:74px 1fr 80px;gap:8px;align-items:center;padding:6px 0;font-size:12px}.month-track{height:8px;background:var(--bd);border-radius:99px;overflow:hidden}.month-fill{height:100%;background:var(--ac);border-radius:99px}.month-val{text-align:right;font-variant-numeric:tabular-nums;color:var(--mu)}.year-balance{margin-top:12px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}.year-balance h3{font-size:14px;margin:0 0 8px}.year-balance .yb-row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:13px}.year-balance .yb-row strong{font-weight:800}.year-balance .yb-note{font-size:11px;color:var(--mu);margin-top:5px}
-/* Neue Anmeldestartseite */
-body{background:linear-gradient(145deg,#f8fbff 0%,#edf6ff 58%,#e7f4fb 100%);}
-.login-view{min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 18px 26px;position:relative;overflow:hidden}
-.login-view:before,.login-view:after{content:"";position:absolute;border-radius:50%;background:rgba(70,174,220,.08);pointer-events:none}
-.login-view:before{width:520px;height:260px;left:-180px;bottom:-150px}.login-view:after{width:520px;height:260px;right:-190px;bottom:-170px}
-.login-brand{width:min(100%,560px);text-align:center;position:relative;z-index:1;margin-bottom:22px}
-.login-logo{display:flex;align-items:center;justify-content:center;gap:12px;color:#123b60;font-size:clamp(38px,8vw,62px);font-weight:800;letter-spacing:-2.5px;line-height:1.05}
-.login-logo span span{color:#079b98}
-.login-tagline{font-size:clamp(15px,3vw,21px);color:#4b5b70;margin-top:12px}
-.login-chart{width:min(100%,540px);height:132px;margin:10px auto 0;display:block;opacity:.92}
-.login-card{width:min(100%,480px);box-sizing:border-box;background:rgba(255,255,255,.92);border:1px solid rgba(193,211,228,.9);border-radius:26px;padding:30px 28px 28px;box-shadow:0 18px 55px rgba(27,75,115,.14);position:relative;z-index:2;backdrop-filter:blur(8px)}
-.login-card h2{font-size:28px;text-align:center;color:#142d49;margin:0}
+/* Anmeldestartseite im hellen TourSaldo-Grün */
+body{background:var(--bg)}
+.login-view{min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 18px 26px;position:relative;overflow:hidden;background:linear-gradient(145deg,#fbfcf8 0%,#f3f6ef 58%,#edf3e9 100%)}
+.login-menu-mark{position:absolute;top:24px;left:22px;width:34px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.login-menu-mark span{height:4px;border-radius:8px;background:#1f6f5c;width:100%}
+.login-brand{width:min(100%,560px);text-align:center;position:relative;z-index:1;margin:24px 0 28px}
+.login-logo{display:flex;align-items:center;justify-content:center;gap:12px;color:#20211f;font-size:clamp(38px,8vw,62px);font-weight:800;letter-spacing:-2.5px;line-height:1.05}
+.login-logo .brand-name span{color:#1f6f5c}
+.login-rings{width:clamp(54px,12vw,76px);height:auto;flex:0 0 auto;overflow:visible}
+.login-tagline{font-size:clamp(15px,3vw,21px);color:#6b6a64;margin-top:13px}
+.login-card{width:min(100%,480px);box-sizing:border-box;background:#fff;border:1px solid #e2e0d8;border-radius:26px;padding:30px 28px 28px;box-shadow:0 14px 38px rgba(40,65,43,.10);position:relative;z-index:2}
+.login-card h2{font-size:28px;text-align:center;color:#20211f;margin:0}
 .login-heading-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 24px}
 .login-heading-row .ab-help-button{margin:0;flex:0 0 30px}
-.login-card .login-field{margin-bottom:14px}.login-card label{font-size:13px;color:#64748b;margin-bottom:5px}
-.login-card input{height:52px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px 15px;color:#142d49}
-.login-card button{height:50px;border-radius:12px;background:linear-gradient(90deg,#078d91,#079f9a);font-size:16px;margin-top:5px}
-.login-card .login-secondary{background:#fff;color:#123b60;border:1.5px solid #079b98;margin-top:12px}
-.login-card .login-message{min-height:18px;text-align:center;font-size:12px;color:#52647a;margin-top:12px}
-.login-foot{position:relative;z-index:1;color:#64748b;font-size:12px;margin-top:20px;text-align:center}
+.login-card .login-field{margin-bottom:14px}.login-card label{font-size:13px;color:#6b6a64;margin-bottom:5px}
+.login-card input{height:52px;background:#fff;border:1px solid #d8d8d0;border-radius:12px;padding:12px 15px;color:#20211f}
+.login-card button{height:50px;border-radius:12px;background:#1f6f5c;color:#fff;font-size:16px;margin-top:5px}
+.login-card .login-secondary{background:#fff;color:#1f6f5c;border:1.5px solid #1f6f5c;margin-top:12px}
+.login-card .login-message{min-height:18px;text-align:center;font-size:12px;color:#6b6a64;margin-top:12px}
+.login-foot{position:relative;z-index:1;color:#6b6a64;font-size:12px;margin-top:20px;text-align:center}
 #appView{background:var(--bg);min-height:100vh}
-@media(max-width:520px){.login-view{justify-content:flex-start;padding-top:50px}.login-brand{margin-bottom:10px}.login-chart{height:100px}.login-card{padding:25px 20px;border-radius:21px}.login-card h2{font-size:24px}}
+@media(max-width:520px){.login-view{justify-content:flex-start;padding-top:58px}.login-menu-mark{top:18px;left:18px}.login-brand{margin:30px 0 20px}.login-logo{gap:8px;letter-spacing:-1.8px}.login-card{padding:25px 20px;border-radius:21px}.login-card h2{font-size:24px}}
 
 /* Schritt-für-Schritt-Hilfe zur Abrechnung */
 .backup-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.backup-title h2{margin:0}
@@ -88,10 +88,10 @@ body{background:linear-gradient(145deg,#f8fbff 0%,#edf6ff 58%,#e7f4fb 100%);}
 </head>
 <body>
 <section class="login-view" id="loginView">
+ <div class="login-menu-mark" aria-hidden="true"><span></span><span></span><span></span></div>
  <div class="login-brand">
-  <div class="login-logo"><svg width="66" height="58" viewBox="0 0 66 58" fill="none" aria-hidden="true"><rect x="3" y="34" width="10" height="20" rx="2" fill="#153e63"/><rect x="22" y="24" width="10" height="30" rx="2" fill="#153e63"/><rect x="41" y="12" width="10" height="42" rx="2" fill="#153e63"/><path d="M5 26L25 16L37 20L59 3" stroke="#079b98" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="59" cy="3" r="3" fill="#079b98"/></svg><span>Tour<span>Saldo</span></span></div>
+  <div class="login-logo"><svg class="login-rings" viewBox="0 0 88 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="25" stroke="#1f6f5c" stroke-width="9"/><circle cx="56" cy="32" r="25" stroke="#78a943" stroke-width="9"/></svg><span class="brand-name">Tour<span>Saldo</span></span></div>
   <div class="login-tagline">Touren erfassen · Abrechnung im Blick</div>
-  <svg class="login-chart" viewBox="0 0 540 132" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13b9c1" stop-opacity=".22"/><stop offset="1" stop-color="#13b9c1" stop-opacity="0"/></linearGradient></defs><path d="M0 112 L55 84 L105 94 L160 62 L213 78 L264 53 L315 66 L372 34 L425 46 L480 15 L540 4 L540 132 L0 132Z" fill="url(#chartFill)"/><path d="M0 112 L55 84 L105 94 L160 62 L213 78 L264 53 L315 66 L372 34 L425 46 L480 15 L540 4" fill="none" stroke="#12b8bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#12b8bd"><circle cx="55" cy="84" r="4"/><circle cx="105" cy="94" r="4"/><circle cx="160" cy="62" r="4"/><circle cx="213" cy="78" r="4"/><circle cx="264" cy="53" r="4"/><circle cx="315" cy="66" r="4"/><circle cx="372" cy="34" r="4"/><circle cx="425" cy="46" r="4"/><circle cx="480" cy="15" r="4"/><circle cx="540" cy="4" r="4"/></g></svg>
  </div>
  <div class="login-card">
   <div class="login-heading-row"><h2>Anmelden</h2></div>
