@@ -32,13 +32,15 @@ body{background:var(--bg)}
 .login-view{min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 18px 26px;position:relative;overflow:hidden;background:linear-gradient(145deg,#fbfcf8 0%,#f3f6ef 58%,#edf3e9 100%)}
 .login-menu-mark{position:absolute;top:24px;left:22px;width:34px;display:flex;flex-direction:column;gap:6px;z-index:3}
 .login-info-button{position:absolute;top:20px;right:22px;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid #cbd9c9;background:rgba(255,255,255,.82);color:#1f6f5c;font-family:Georgia,serif;font-size:21px;font-weight:700;line-height:1;z-index:3;box-shadow:0 2px 8px rgba(40,65,43,.08)}
-.login-info-backdrop{position:fixed;inset:0;z-index:1200;background:rgba(20,35,27,.56);display:none;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+.login-info-backdrop{position:fixed;inset:0;z-index:1200;background:rgba(20,35,27,.56);display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain}
 .login-info-backdrop.open{display:flex}
-.login-info-dialog{width:min(100%,430px);box-sizing:border-box;background:#fff;color:#20211f;border:1px solid #e2e0d8;border-radius:20px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.24)}
-.login-info-dialog h3{margin:0 0 10px;font-size:21px;color:#1f6f5c}
+.login-info-dialog{width:min(100%,430px);max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box;background:#fff;color:#20211f;border:1px solid #e2e0d8;border-radius:20px;padding:22px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.24)}
+.login-info-dialog h3{position:sticky;top:0;background:#fff;padding:2px 0 10px;margin:0 0 10px;font-size:21px;color:#1f6f5c;z-index:1}
 .login-info-dialog p,.login-info-dialog li{font-size:14px;line-height:1.5;color:#55564f}
+.login-info-dialog h4{margin:16px 0 6px;font-size:15px;color:#1f6f5c}
 .login-info-dialog ul{padding-left:20px;margin:10px 0 16px}
 .login-info-dialog button{background:#1f6f5c;color:#fff;height:46px;margin-top:6px}
+@supports (height: 100dvh){.login-info-dialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.login-info-backdrop{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}}
 .login-menu-mark span{height:4px;border-radius:8px;background:#1f6f5c;width:100%}
 .login-brand{width:min(100%,560px);text-align:center;position:relative;z-index:1;margin:24px 0 28px}
 .login-logo{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;color:#104b2b;font-size:clamp(38px,8vw,58px);font-weight:800;letter-spacing:-2px;line-height:1.05}
@@ -116,7 +118,12 @@ body{background:var(--bg)}
 <div class="login-info-backdrop" id="loginInfoModal" role="dialog" aria-modal="true" aria-labelledby="loginInfoTitle">
  <div class="login-info-dialog">
   <h3 id="loginInfoTitle">Was ist SPuSI?</h3>
-  <p>SPuSI ist deine persönliche App zum Erfassen und Verwalten deiner Touren.</p>
+  <p>SPuSI ist deine persönliche App zum Erfassen und Verwalten deiner Touren und Arbeitszeiten.</p>
+  <h4>Warum SPuSI?</h4>
+  <p>Da ja die letzte Woche eines Monats zunächst geschätzt wird, kann es durch kurzfristige Routenänderungen oder andere Umstände zu Abweichungen bei der späteren Lohnabrechnung kommen.</p>
+  <p>Was zu Jahresbeginn noch überschaubar ist, lässt sich im Laufe des Jahres – spätestens ab März – kaum noch nachvollziehen: Wann war man im Plus, wann im Minus?</p>
+  <p><strong>SPuSI schafft hier Klarheit.</strong> Die App erfasst deine Touren fortlaufend und zeigt dir am Ende jedes Monats, wo du im laufenden Jahr stehst – ob im Plus oder im Minus.</p>
+  <h4>Weitere Funktionen</h4>
   <ul>
    <li>Touren und Arbeitszeiten eintragen</li>
    <li>Monatliche Übersichten deiner Einsätze ansehen</li>
@@ -124,7 +131,7 @@ body{background:var(--bg)}
    <li>Deine Daten im persönlichen Konto speichern und auf anderen Geräten nutzen</li>
    <li>Zusätzlich eine Sicherung auf deinem Handy ablegen</li>
   </ul>
-  <p>Die Daten der Nutzer sind voneinander getrennt und nicht für andere Nutzer sichtbar.</p>
+  <p>Deine Daten sind deinem persönlichen Konto zugeordnet und für andere Nutzer nicht sichtbar.</p>
   <button id="loginInfoClose" type="button">Alles klar</button>
  </div>
 </div>
